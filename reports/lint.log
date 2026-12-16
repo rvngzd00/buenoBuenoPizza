@@ -1,0 +1,4 @@
+
+> buono-buono-private@0.1.0 lint
+> eslint src scripts tests *.js
+

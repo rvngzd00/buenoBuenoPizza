@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "menu": "Menu",
+    "story": "Our story",
+    "visit": "Visit us",
+    "call": "Call us",
+    "language": "Language"
+  },
+  "hero": {
+    "eyebrow": "MIERA IELA 10 · RĪGA",
+    "heading": "A little Apulia.\nA lot of flavour.",
+    "body": "Thin, crisp pizza inspired by southern Italy, in the heart of Miera iela.",
+    "menu": "Explore the menu",
+    "visit": "Find us"
+  },
+  "signature": {
+    "heading": "At our table",
+    "previous": "Previous pizza",
+    "next": "Next pizza",
+    "label": "Featured pizza",
+    "imageNote": "Illustrative concept imagery · not an official product photograph",
+    "priceNotice": "Menu photo snapshot; confirm current prices."
+  },
+  "menu": {
+    "heading": "From the menu",
+    "all": "All",
+    "pizza": "Pizza",
+    "pasta": "Pasta",
+    "notice": "Selected dishes from publicly photographed menu pages. Prices and availability may have changed.",
+    "allergens": "Please ask the restaurant about allergens."
+  },
+  "story": {
+    "heading": "From Apulia to Miera iela",
+    "body": "Southern Italian inspiration, a wood-fired oven, and a neighbourhood place to share a good meal."
+  },
+  "visit": {
+    "heading": "See you on Miera iela",
+    "directions": "Get directions",
+    "call": "Call the restaurant",
+    "hours": "Listed hours — confirm before visiting",
+    "uncertain": "Tuesday: please call to confirm",
+    "booking": "Call to ask about a table"
+  },
+  "footer": {
+    "demo": "Independent private concept · not the official website",
+    "social": "Instagram",
+    "facebook": "Facebook"
+  },
+  "days": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ]
+}

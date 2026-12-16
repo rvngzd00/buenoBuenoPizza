@@ -1,0 +1,9 @@
+# Three creative directions
+## A — At our table (selected)
+Warm print editorial and tangible table surface; emotional effect is familiar, convivial, appetite-forward. Paper #F3E9D7, ink #3B211B, terracotta #9C432E, olive #46543B. Fraunces/Manrope candidate fonts; serif headlines plus small spaced sans menu labels. Hero left text/right cutout pizza sitting on ceramic tableware, menu-like numbered tabs. Macro food photography, warm daylight, wood and mosaic accents; restrained 2.5D plate transition. On mobile: heading, scene, selector and details in reading order. Commercial: immediate product/menu and directions. Risk: authentic photos needed; proposed type may differ from actual wordmark.
+## B — Fire on Miera
+Charcoal #261F1C, ember #B95B3C, warm cream #F7E8D0. Condensed display sans (Barlow Condensed candidate), readable sans (Manrope). Cinematic oven-first hero with approved oven footage, large frame, dark editorial layout, short static/mobile crop. Motion: gentle heat/light reveal, no fake flames. Strong craft story; risk: overdramatic, heavy video and less direct menu; lighting might misrepresent cozy room.
+## C — A small Italian evening
+Kraft #D8BD96, wine #63352D, cream #FFF6E7, olive #59624C. Libre Baskerville and Source Sans 3 candidates. Photo-led magazine layout, offset image/caption, intimate portrait of the room and food, page-turn-inspired transition. Mobile single column with short captions. Commercial: dates/tourism and genuine atmosphere; risk: lacks high-impact product feature, needs licensed interior images.
+## Selection
+A best connects the physical printed menu (S11/S12), restaurant warmth (S07/S18) and visible product with practical menu access. Comparative judgment (1–5): brand fit A5 B4 C4; appetite A5 B4 C4; usability A5 B3 C4; asset feasibility A4 B2 C2; mobile performance A5 B3 C4. These are design judgments, not user-tested scores. A totals 24, B16, C18. Do not claim official brand design until owner review.

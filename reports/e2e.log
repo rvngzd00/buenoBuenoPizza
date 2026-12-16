@@ -1,0 +1,37 @@
+
+> buono-buono-private@0.1.0 e2e
+> playwright test
+
+
+Running 24 tests using 2 workers
+
+(node:49778) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49777) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/site.spec.js:55:1 › privacy, initial requests, real contact channels and unclear hours (175ms)
+  ✓   2 [webkit] › tests/site.spec.js:55:1 › privacy, initial requests, real contact channels and unclear hours (603ms)
+  ✓   3 [chromium] › tests/site.spec.js:78:1 › motion, atomic commits, keyboard and wrap (1.4s)
+  ✓   4 [webkit] › tests/site.spec.js:78:1 › motion, atomic commits, keyboard and wrap (1.3s)
+  ✓   5 [chromium] › tests/site.spec.js:113:1 › rapid input before and after the midpoint (1.1s)
+  ✓   6 [webkit] › tests/site.spec.js:113:1 › rapid input before and after the midpoint (1.1s)
+  ✓   7 [chromium] › tests/site.spec.js:125:1 › slow decode cannot overwrite a later choice (879ms)
+  ✓   8 [webkit] › tests/site.spec.js:125:1 › slow decode cannot overwrite a later choice (906ms)
+  ✓   9 [chromium] › tests/site.spec.js:143:1 › injected image loss preserves text and recovers (791ms)
+  ✓  11 [chromium] › tests/site.spec.js:153:1 › reduced motion is instant and preserves filter, language and section (461ms)
+  ✓  10 [webkit] › tests/site.spec.js:143:1 › injected image loss preserves text and recovers (958ms)
+  ✓  12 [chromium] › tests/site.spec.js:178:1 › mobile disclosure, focus return, outside click, swipe and rotation (706ms)
+  ✓  13 [webkit] › tests/site.spec.js:153:1 › reduced motion is instant and preserves filter, language and section (689ms)
+  ✓  15 [webkit] › tests/site.spec.js:178:1 › mobile disclosure, focus return, outside click, swipe and rotation (887ms)
+  ✓  14 [chromium] › tests/site.spec.js:212:1 › responsive matrix and active links (3.4s)
+  ✓  16 [webkit] › tests/site.spec.js:212:1 › responsive matrix and active links (3.5s)
+  ✓  17 [chromium] › tests/site.spec.js:238:3 › axe LV + EN at 390 (1.4s)
+  ✓  19 [chromium] › tests/site.spec.js:238:3 › axe LV + EN at 1440 (1.2s)
+  ✓  20 [chromium] › tests/site.spec.js:256:1 › initial injected hero failure and no motion module fallback (279ms)
+  ✓  21 [chromium] › tests/site.spec.js:266:1 › keyboard skip and static fallback (241ms)
+  ✓  18 [webkit] › tests/site.spec.js:238:3 › axe LV + EN at 390 (1.8s)
+  ✓  22 [webkit] › tests/site.spec.js:238:3 › axe LV + EN at 1440 (1.6s)
+  ✓  23 [webkit] › tests/site.spec.js:256:1 › initial injected hero failure and no motion module fallback (331ms)
+  ✓  24 [webkit] › tests/site.spec.js:266:1 › keyboard skip and static fallback (488ms)
+
+  24 passed (14.9s)

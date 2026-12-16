@@ -1,0 +1,58 @@
+{
+  "nav": {
+    "menu": "Ēdienkarte",
+    "story": "Par mums",
+    "visit": "Apmeklējiet mūs",
+    "call": "Zvanīt",
+    "language": "Valoda"
+  },
+  "hero": {
+    "eyebrow": "MIERA IELA 10 · RĪGA",
+    "heading": "Nedaudz Apūlijas.\nDaudz garšas.",
+    "body": "Plānas, kraukšķīgas picas ar Dienviditālijas iedvesmu Miera ielas sirdī.",
+    "menu": "Apskatīt ēdienkarti",
+    "visit": "Kā mūs atrast"
+  },
+  "signature": {
+    "heading": "Pie mūsu galda",
+    "previous": "Iepriekšējā pica",
+    "next": "Nākamā pica",
+    "label": "Izcelta pica",
+    "imageNote": "Ilustratīvs koncepta attēls · nav oficiāls produkta foto",
+    "priceNotice": "Cenas no ēdienkartes foto; precizējiet restorānā."
+  },
+  "menu": {
+    "heading": "No ēdienkartes",
+    "all": "Viss",
+    "pizza": "Picas",
+    "pasta": "Pasta",
+    "notice": "Izlase no publiski pieejamiem ēdienkartes foto. Cenas un pieejamība var būt mainījušās.",
+    "allergens": "Par alergēniem jautājiet restorānā."
+  },
+  "story": {
+    "heading": "No Apūlijas līdz Miera ielai",
+    "body": "Dienviditālijas iedvesma, malkas krāsns un vieta apkaimē, kur baudīt maltīti kopā."
+  },
+  "visit": {
+    "heading": "Uz tikšanos Miera ielā",
+    "directions": "Maršruts",
+    "call": "Zvanīt restorānam",
+    "hours": "Norādītais darba laiks — pirms apmeklējuma precizējiet",
+    "uncertain": "Otrdien: lūdzu, precizējiet pa tālruni",
+    "booking": "Zvanīt, lai jautātu par galdiņu"
+  },
+  "footer": {
+    "demo": "Neatkarīgs privāts koncepts · nav oficiālā mājaslapa",
+    "social": "Instagram",
+    "facebook": "Facebook"
+  },
+  "days": [
+    "Pirmdiena",
+    "Otrdiena",
+    "Trešdiena",
+    "Ceturtdiena",
+    "Piektdiena",
+    "Sestdiena",
+    "Svētdiena"
+  ]
+}

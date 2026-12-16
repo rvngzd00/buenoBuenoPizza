@@ -1,0 +1,525 @@
+{
+  "status": "PARTIAL_PUBLIC_MENU_SNAPSHOT",
+  "checkedAt": "2026-12-15",
+  "currency": "EUR",
+  "categories": [
+    {
+      "id": "pizza",
+      "en": "Pizza",
+      "lv": "Picas"
+    },
+    {
+      "id": "pasta",
+      "en": "Pasta",
+      "lv": "Pasta"
+    }
+  ],
+  "items": [
+    {
+      "id": "prosciutto",
+      "name": "Prosciutto",
+      "category": "pizza",
+      "priceCents": 1500,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Buono Buono dough",
+          "Tomato sauce",
+          "mozzarella",
+          "sun-dried tomato and black olive tapenade",
+          "arugula",
+          "prosciutto crudo",
+          "Parmigiano"
+        ],
+        "lv": [
+          "Buono Buono mīkla",
+          "Tomātu mērce",
+          "mocarella",
+          "kaltētu tomātu un melno olīvu tapenāde",
+          "rukola",
+          "prosciutto crudo",
+          "Parmigiano"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": true,
+      "conceptImage": "assets/products/prosciutto-concept.webp",
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S11",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "primavera",
+      "name": "Primavera",
+      "category": "pizza",
+      "priceCents": 1500,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Buono Buono dough",
+          "Tomato sauce",
+          "mozzarella",
+          "dolce Gorgonzola",
+          "grilled eggplant",
+          "grilled bell pepper",
+          "Parmigiano",
+          "basil"
+        ],
+        "lv": [
+          "Buono Buono mīkla",
+          "Tomātu mērce",
+          "mocarella",
+          "maigā Gorgonzola",
+          "grilēts baklažāns",
+          "grilēta paprika",
+          "Parmigiano",
+          "baziliks"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": false,
+      "conceptImage": null,
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S11",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "buono-buono",
+      "name": "Buono Buono",
+      "category": "pizza",
+      "priceCents": 1600,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Buono Buono dough",
+          "Mascarpone sauce",
+          "mozzarella",
+          "prosciutto cotto",
+          "caramelized onions",
+          "pistachios",
+          "basil"
+        ],
+        "lv": [
+          "Buono Buono mīkla",
+          "Maskarpones mērce",
+          "mocarella",
+          "prosciutto cotto",
+          "karamelizēti sīpoli",
+          "pistācijas",
+          "baziliks"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": true,
+      "conceptImage": "assets/products/buono-buono-concept.webp",
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S11",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "burrata",
+      "name": "Burrata",
+      "category": "pizza",
+      "priceCents": 1600,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Buono Buono dough",
+          "Tomato sauce",
+          "mozzarella",
+          "arugula",
+          "lightly sun-dried tomatoes",
+          "burrata",
+          "salt flakes"
+        ],
+        "lv": [
+          "Buono Buono mīkla",
+          "Tomātu mērce",
+          "mocarella",
+          "rukola",
+          "viegli kaltēti tomāti",
+          "burrata",
+          "sāls pārslas"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": true,
+      "conceptImage": "assets/products/burrata-concept.webp",
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S11",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "caro-adriano",
+      "name": "Caro Adriano",
+      "category": "pizza",
+      "priceCents": 1600,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Buono Buono dough",
+          "Tomato sauce",
+          "scamorza affumicata",
+          "’nduja",
+          "honey",
+          "stracciatella",
+          "basil"
+        ],
+        "lv": [
+          "Buono Buono mīkla",
+          "Tomātu mērce",
+          "kūpināta scamorza",
+          "’nduja",
+          "medus",
+          "stracciatella",
+          "baziliks"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": true,
+      "conceptImage": "assets/products/caro-adriano-concept.webp",
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S11",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "campagna",
+      "name": "Campagna",
+      "category": "pizza",
+      "priceCents": 1600,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Buono Buono dough",
+          "Tomato sauce",
+          "mozzarella",
+          "pancetta",
+          "salsiccia",
+          "red onion",
+          "Pecorino Romano",
+          "basil"
+        ],
+        "lv": [
+          "Buono Buono mīkla",
+          "Tomātu mērce",
+          "mocarella",
+          "pancetta",
+          "salsiccia",
+          "sarkanais sīpols",
+          "Pecorino Romano",
+          "baziliks"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": false,
+      "conceptImage": null,
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S11",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "fantastico",
+      "name": "Fantastico",
+      "category": "pizza",
+      "priceCents": 1700,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Buono Buono dough",
+          "Tomato sauce",
+          "Taleggio",
+          "Pecorino Romano",
+          "bresaola",
+          "truffle oil",
+          "basil"
+        ],
+        "lv": [
+          "Buono Buono mīkla",
+          "Tomātu mērce",
+          "Taleggio",
+          "Pecorino Romano",
+          "bresaola",
+          "trifeļu eļļa",
+          "baziliks"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": false,
+      "conceptImage": null,
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S11",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "bari-speciale",
+      "name": "Bari Speciale",
+      "category": "pizza",
+      "priceCents": 1800,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Buono Buono dough",
+          "Tomato sauce",
+          "bresaola",
+          "stracciatella",
+          "cherry tomatoes",
+          "basil"
+        ],
+        "lv": [
+          "Buono Buono mīkla",
+          "Tomātu mērce",
+          "bresaola",
+          "stracciatella",
+          "ķiršu tomāti",
+          "baziliks"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": false,
+      "conceptImage": null,
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S11",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "alfredo",
+      "name": "Alfredo",
+      "category": "pasta",
+      "priceCents": 600,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Spaghetti",
+          "butter",
+          "Parmigiano",
+          "black pepper",
+          "salt"
+        ],
+        "lv": [
+          "Spageti",
+          "sviests",
+          "Parmigiano",
+          "melnie pipari",
+          "sāls"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": false,
+      "conceptImage": null,
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S12",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "lemon-pasta",
+      "name": "Lemon Pasta",
+      "category": "pasta",
+      "priceCents": 700,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Fettuccine",
+          "lemon",
+          "Pecorino Romano"
+        ],
+        "lv": [
+          "Fettuccine",
+          "citrons",
+          "Pecorino Romano"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": false,
+      "conceptImage": null,
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S12",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "funghi-pasta",
+      "name": "Funghi Pasta",
+      "category": "pasta",
+      "priceCents": 900,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Fettuccine",
+          "mushrooms",
+          "Pecorino Romano",
+          "garlic",
+          "milk",
+          "parsley",
+          "truffle oil"
+        ],
+        "lv": [
+          "Fettuccine",
+          "sēnes",
+          "Pecorino Romano",
+          "ķiploki",
+          "piens",
+          "pētersīļi",
+          "trifeļu eļļa"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": false,
+      "conceptImage": null,
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S12",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "tonno-rosso",
+      "name": "Tonno Rosso",
+      "category": "pasta",
+      "priceCents": 1000,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Rigatoni",
+          "tomato sauce",
+          "tuna",
+          "capers",
+          "garlic",
+          "chili",
+          "basil",
+          "pangrattato"
+        ],
+        "lv": [
+          "Rigatoni",
+          "tomātu mērce",
+          "tuncis",
+          "kaperi",
+          "ķiploki",
+          "čili",
+          "baziliks",
+          "pangrattato"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": false,
+      "conceptImage": null,
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S12",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "tonno-bianco",
+      "name": "Tonno Bianco",
+      "category": "pasta",
+      "priceCents": 1100,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Rigatoni",
+          "mascarpone",
+          "tuna",
+          "capers",
+          "garlic",
+          "basil",
+          "pangrattato"
+        ],
+        "lv": [
+          "Rigatoni",
+          "maskarpone",
+          "tuncis",
+          "kaperi",
+          "ķiploki",
+          "baziliks",
+          "pangrattato"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": false,
+      "conceptImage": null,
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S12",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "pancheta-e-pera",
+      "name": "Pancheta e Pera",
+      "category": "pasta",
+      "priceCents": 1100,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Fettuccine",
+          "pancetta",
+          "pears",
+          "Pecorino Romano",
+          "black pepper"
+        ],
+        "lv": [
+          "Fettuccine",
+          "pancetta",
+          "bumbieri",
+          "Pecorino Romano",
+          "melnie pipari"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": false,
+      "conceptImage": null,
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S12",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "carbonara",
+      "name": "Carbonara",
+      "category": "pasta",
+      "priceCents": 1150,
+      "currency": "EUR",
+      "ingredients": {
+        "en": [
+          "Spaghetti",
+          "guanciale",
+          "eggs",
+          "Pecorino Romano",
+          "parsley"
+        ],
+        "lv": [
+          "Spageti",
+          "guanciale",
+          "olas",
+          "Pecorino Romano",
+          "pētersīļi"
+        ]
+      },
+      "allergens": null,
+      "dietaryTags": [],
+      "featured": false,
+      "conceptImage": null,
+      "verification": "PUBLIC_MENU_SNAPSHOT_UNCONFIRMED_CURRENT",
+      "sourceId": "S12",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "notCaptured": [
+    "other pizza pages",
+    "starters",
+    "desserts",
+    "drinks",
+    "allergen legend",
+    "seasonal availability"
+  ],
+  "notice": {
+    "en": "Menu selection from publicly photographed pages; prices and availability may have changed. Please confirm with the restaurant.",
+    "lv": "Izlase no publiski pieejamiem ēdienkartes foto. Cenas un pieejamība var būt mainījušās. Lūdzu, precizējiet restorānā."
+  }
+}

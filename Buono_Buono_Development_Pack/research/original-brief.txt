@@ -1,0 +1,772 @@
+# BUONO BUONO PIZZA — PREMIUM DIGITAL EXPERIENCE
+## Research, Creative Direction & Codex Development Master Brief
+
+Bu layihədə mənim üçün Senior Creative Director, Brand Strategist, UX/UI Designer, Creative Developer, 3D Web Specialist, Full-Stack Software Architect, Business Analyst və QA Engineer kimi çalış.
+
+## 1. Layihənin konteksti
+
+Mən Riqada yaşayan veb-proqramçı və Computer Science magistr tələbəsiyəm. Yerli bizneslər üçün fərdi, premium, interaktiv veb-saytlar hazırlayaraq, hazır işlək demo əsasında sahibkarlara kommersiya təklifləri təqdim edirəm.
+
+Növbəti potensial müştərim Latviyanın Riqa şəhərində fəaliyyət göstərən **Buono Buono Pizza** restoranıdır.
+
+İlkin məlumatlar:
+
+- Brend: Buono Buono Pizza
+- Məkan: Riga, Latvia
+- Instagram: https://www.instagram.com/buonobuonopizza/
+- Ehtimal olunan idarəedici şirkət: SIA Labi Labi
+- Biznes növü: Pizza restoranı
+- İlkin araşdırmada müstəqil, işlək rəsmi veb-sayt müəyyən edilməyib.
+
+Bütün bu məlumatları müstəqil şəkildə yenidən yoxla. Onları təsdiqlənmiş fakt kimi avtomatik qəbul etmə.
+
+Məqsədim restorana əvvəlcədən onun üçün xüsusi hazırlanmış yüksək keyfiyyətli veb-sayt demosunu göstərmək və layihənin satışını həyata keçirməkdir.
+
+Bu, universitet layihəsi, portfolio üçün təsadüfi konsept və ya sadə restoran template-i deyil. Bu, real biznesə satılmaq üçün hazırlanacaq kommersiya məhsuludur.
+
+## 2. Əsas məqsəd
+
+Elə bir veb-sayt konsepti və development paketi hazırla ki:
+
+- Restoran sahibi öz biznesinin ruhunu və vizual kimliyini saytda dərhal tanısın.
+- Restoranın fiziki atmosferi rəqəmsal mühitə daşınsın.
+- İstifadəçi restorana gəlmək, pizza sifariş etmək və menyunu araşdırmaq istəsin.
+- Sayt restoranın prestijini yüksəltsin.
+- Dizayn real kommersiya faydası yaratsın.
+- Restoran sahibi hazır demonu gördükdə onu almağın dəyərini aydın şəkildə başa düşsün.
+- Sayt həm desktop, həm də mobil cihazlarda premium hiss etdirsin.
+
+Məqsəd maksimum animasiya və maksimum 3D deyil. Məqsəd maksimum keyfiyyət, emosional təsir, istifadə rahatlığı və kommersiya dəyəridir.
+
+## 3. Mərhələ 1 — Deep Business & Brand Research
+
+İnternetdə geniş və aktual araşdırma apar.
+
+Buono Buono Pizza haqqında əlçatan olan bütün relevant məlumatları topla:
+
+### Business intelligence
+
+- Restoranın yaranma tarixi.
+- Sahibkarları və rəsmi biznes məlumatları.
+- İnkişafı və fəaliyyət istiqamətləri.
+- Maliyyə göstəriciləri, ictimai şəkildə əlçatandırsa.
+- Hədəf auditoriyası.
+- Yerli sakinlər və turistlər arasındakı populyarlığı.
+- Google Maps və digər platformalardakı rəylər.
+- Müştərilərin ən çox bəyəndiyi xüsusiyyətlər.
+- Müştərilərin şikayətləri və mövcud problemlər.
+- Rəqəmsal mövcudluğu.
+- Mövcud rəsmi saytının olub-olmaması.
+- Wolt, Bolt Food və digər sifariş platformaları.
+- Rezervasiya və sifariş imkanları.
+- Əlaqə məlumatları.
+- İş saatları.
+- Restoranın faktiki ünvanı.
+
+### Brand intelligence
+
+- Logo və onun variantları.
+- Brend rəngləri.
+- Tipoqrafiya.
+- Sosial media vizual dili.
+- Instagram paylaşımlarının üslubu.
+- Restoranın daxili və xarici görünüşü.
+- İşıqlandırma.
+- Mebel.
+- Divar materialları.
+- Menyu dizaynı.
+- Pizza təqdimatı.
+- Qablaşdırma.
+- Brendin xarakteri.
+- Musiqi, mədəniyyət və atmosfer haqqında təsdiqlənə bilən məlumatlar.
+
+Restoranın real atmosferini başa düşmədən dizayna başlama.
+
+İtalyan restoranı olduğuna görə avtomatik olaraq qırmızı-yaşıl rənglər, İtaliya bayraqları və klişe dizayn elementləri seçmə. Vizual istiqaməti məhz Buono Buono Pizza-nın real brendinə əsaslandır.
+
+### Menu intelligence
+
+Əlçatan mənbələrdən restoranın aktual menyusunu araşdır:
+
+- Pizza adları.
+- Kateqoriyalar.
+- İnqrediyentlər.
+- Qiymətlər.
+- İçkilər.
+- Desertlər.
+- Vegetarian seçimlər.
+- Xüsusi məhsullar.
+- Mövsümi məhsullar.
+- Allergiya məlumatları, təsdiqlənə bilirsə.
+
+Menyu, qiymət və məhsul məlumatlarını uydurma.
+
+Mənbələr arasında ziddiyyət olduqda bunu qeyd et. Çatdırılma qiymətlərinin restoran daxilindəki qiymətlərdən fərqlənə biləcəyini nəzərə al.
+
+Bütün araşdırmanı mənbələr və yoxlanma tarixləri ilə sənədləşdir.
+
+## 4. Mərhələ 2 — Competitor & Inspiration Research
+
+Dünyanın ən yaxşı premium restoran və pizza veb-saytlarını araşdır.
+
+Awwwards, CSS Design Awards, SiteInspire, Behance və digər uyğun platformalardan yüksək keyfiyyətli real layihələr tap.
+
+Ən azı 10 relevant veb-saytı analiz et.
+
+Aşağıdakı istiqamətlərə xüsusi diqqət yetir:
+
+- Creative food presentation.
+- Immersive restaurant storytelling.
+- Interactive menu experiences.
+- Premium typography.
+- Cinematic product photography.
+- Meaningful 3D experiences.
+- Smooth but functional motion design.
+- High-conversion restaurant interfaces.
+- Mobile-first hospitality design.
+- Restaurant atmosphere translated into digital experience.
+
+Hər referans üçün konkret olaraq nəyin uğurlu olduğunu və bizim layihədə hansı prinsipdən istifadə edə biləcəyimizi izah et.
+
+Heç bir saytın dizaynını kopyalama.
+
+Müxtəlif referansların ən yaxşı prinsiplərindən Buono Buono Pizza üçün orijinal vizual kimlik yarat.
+
+## 5. Mərhələ 3 — Art Direction & Creative Concept
+
+Araşdırmadan sonra restoran üçün minimum 3 fərqli kreativ istiqamət müəyyənləşdir.
+
+Hər konseptdə aşağıdakıları göstər:
+
+- Konseptin adı.
+- Əsas ideya.
+- Emosional təsir.
+- Vizual istiqamət.
+- Rəng palitrası.
+- Font seçimi.
+- Fotoqrafiya istiqaməti.
+- Layout sistemi.
+- Hero section ideyası.
+- 3D və motion design istiqaməti.
+- Restoranın real brendinə uyğunluğu.
+- Mobil cihazlarda işləmə məntiqi.
+- Kommersiya üstünlükləri.
+- Texniki risklər.
+
+Sonra ən güclü konsepti özün seç və səbəbini əsaslandır.
+
+Sadəcə dizaynı gözəl görünən konsepti deyil, restoran sahibinin qəbul etməsinə və istifadəçilərin sevməsinə ən uyğun konsepti seç.
+
+Mümkündürsə, desktop və mobile dizayn konseptlərinin vizual mockup-larını hazırla və development paketinə daxil et.
+
+Mockup ilə real işlək veb-sayt arasında ciddi fərq yaranmamalıdır.
+
+## 6. Design Quality Requirements
+
+Hazırlanacaq veb-sayt aşağıdakı keyfiyyətləri daşımalıdır:
+
+- Premium.
+- Charming.
+- Immersive.
+- Authentic.
+- Emotionally engaging.
+- Cinematic.
+- Editorial.
+- Modern.
+- Memorable.
+- Brand-specific.
+- Commercially effective.
+
+Sayt restoran template-i kimi görünməməlidir.
+
+Aşağıdakı yanaşmalardan uzaq dur:
+
+- Generic AI-generated website design.
+- Təsadüfi gradientlər.
+- Məqsədsiz glassmorphism.
+- Hər bölmənin kartlardan ibarət olması.
+- Default komponent kitabxanası görünüşü.
+- Mənasız reklam cümlələri.
+- Böyük həcmdə lazımsız mətn.
+- Süni və ucuz görünən 3D modellər.
+- Səbəbsiz scroll animasiyaları.
+- Həddindən artıq parallax.
+- İstifadəni çətinləşdirən custom cursor.
+- Yavaş loading ekranları.
+- Məhsulların ölçü və perspektiv uyğunsuzluğu.
+- Bir-biri ilə əlaqəsiz vizual effektlər.
+- Real brendlə əlaqəsi olmayan stock şəkillər.
+
+Hər bölmə eyni art direction sisteminə aid olmalıdır.
+
+Whitespace, kompozisiya, vizual iyerarxiya, material hissiyatı, işıq, kölgə, rəng və tipoqrafiyadan peşəkar şəkildə istifadə et.
+
+## 7. Meaningful 3D & Interactive Experience
+
+Bu layihədə 3D və animasiyalar xüsusi əhəmiyyət daşıyır. Lakin sadəcə fırlanan pizza modeli və ya scroll zamanı hərəkət edən dekorativ obyektlər istəmirəm.
+
+3D təcrübə restoranın məhsullarını və atmosferini istifadəçiyə daha yaxşı təqdim etməlidir.
+
+Araşdırmaya əsaslanaraq bir əsas **Signature Interactive Experience** müəyyənləşdir.
+
+Aşağıdakılar mümkün ideyalardır, məcburi tələblər deyil:
+
+### Interactive pizza showcase
+
+İstifadəçi pizzalar arasında keçid etdikdə məhsullar təbii, fiziki olaraq inandırıcı animasiyalarla dəyişir.
+
+Pizza:
+
+- Düzgün perspektivdə göstərilir.
+- Real məhsul görünüşünü qoruyur.
+- İnandırıcı kontakt kölgəsinə malik olur.
+- Səthlə vizual olaraq əlaqəli görünür.
+- Hover zamanı kəsilmir.
+- Məhsullar arasında ölçü sabitliyi qorunur.
+- Təbii easing və düzgün motion timing istifadə edir.
+
+Məhsul dəyişdikdə adı, qiyməti, inqrediyentləri, vizualı və CTA-ları eyni animasiya sistemi ilə sinxron şəkildə yenilə.
+
+### Ingredient storytelling
+
+Real inqrediyentlər və pizza hazırlanma prosesi əsasında interaktiv vizual hekayə qurmaq mümkündür.
+
+Ancaq bu yalnız həqiqətən keyfiyyətli assetlər və təsdiqlənmiş məhsul məlumatları ilə həyata keçirilə bilirsə istifadə olunsun.
+
+### From the oven to the table
+
+Restoranın real hazırlanma prosesindən ilhamlanan cinematic scroll təcrübəsi.
+
+İstifadəçiyə pizza hazırlanması, bişirilməsi və təqdimatı hiss etdirilə bilər.
+
+### Restaurant atmosphere
+
+Restoranın real interyerindən, materiallarından, işıqlandırmasından və atmosferindən ilhamlanan rəqəmsal mühit.
+
+Bu, məcburi şəkildə virtual 3D restoran turu demək deyil.
+
+Fotoqrafiya, kompozisiya, işıq, səhnə keçidləri və interaktiv elementlərin düzgün birləşməsi ilə də atmosfer yaradıla bilər.
+
+### 3D implementation decision
+
+Aşağıdakı texniki yanaşmaları müqayisə et:
+
+- Real WebGL/Three.js.
+- Photorealistic 3D assets.
+- Image sequences.
+- Layered 2.5D compositions.
+- GSAP-driven perspective and depth.
+- CSS 3D.
+- Hybrid rendering.
+
+Ən keyfiyyətli, performanslı və kommersiya baxımından məntiqli yanaşmanı seç.
+
+Keyfiyyətsiz həqiqi 3D əvəzinə yüksək keyfiyyətli hybrid və ya 2.5D təcrübə daha yaxşı nəticə verirsə, onu seç.
+
+3D texnologiyasını məqsədsiz tətbiq etmə.
+
+Mobil cihazlar üçün ayrıca optimallaşdırılmış təcrübə və WebGL fallback planı hazırla.
+
+İstifadəçinin reduced-motion seçiminə hörmət et.
+
+## 8. Website Architecture & User Experience
+
+Saytın strukturunu restoranın real ehtiyaclarına əsasən müəyyənləşdir.
+
+Mümkün bölmələr:
+
+- Immersive homepage.
+- Interactive signature pizza experience.
+- Full menu.
+- Featured pizzas.
+- Restaurant story.
+- Ingredients and craftsmanship.
+- Restaurant atmosphere.
+- Photo gallery.
+- Customer reviews.
+- Order online.
+- Reservation, əgər real olaraq dəstəklənirsə.
+- Contact and location.
+- Opening hours.
+- Social media.
+- Events or special offers, əgər biznes üçün relevantdırsa.
+
+Bütün bölmələri məcburi istifadə etmə. Araşdırmaya əsaslanaraq lazımsız olanları çıxart.
+
+İstifadəçi maksimum rahat şəkildə aşağıdakı suallara cavab tapa bilməlidir:
+
+- Nə yeyə bilərəm?
+- Qiymətlər necədir?
+- Restoran haradadır?
+- Nə vaxt açıqdır?
+- Necə sifariş edə bilərəm?
+- Necə əlaqə saxlaya bilərəm?
+- Restorana getməyə niyə dəyər?
+
+Creative experience bu əsas funksiyaların qarşısını almamalıdır.
+
+Desktop və mobile üçün ayrıca UX planı hazırla.
+
+## 9. Asset Research & Production
+
+Codex-in keyfiyyətsiz placeholder və təsadüfi şəkillərdən istifadə etməməsi üçün tam asset strategiyası hazırla.
+
+Araşdırılacaq və mümkün olduqda hazırlanacaq materiallar:
+
+- Official logo references.
+- Restaurant photography.
+- Interior photography.
+- Exterior photography.
+- Pizza product photography.
+- Top-down pizza images.
+- Ingredient photography.
+- Realistic textures.
+- Background images.
+- Transparent product assets.
+- Custom icons.
+- Typography assets.
+- Relevant decorative assets.
+- Optimization-ready WebP/AVIF files.
+- 3D models və textures, yalnız lazım olduğu halda.
+
+Hər asset üçün qeyd et:
+
+- Source.
+- Source URL.
+- File name.
+- Dimensions.
+- Format.
+- Intended placement.
+- Copyright/licensing status.
+- Attribution requirements.
+- Optimization strategy.
+- Verification status.
+
+Mümkün olduqda istifadə icazəsi olan yüksək keyfiyyətli assetləri development paketinə fiziki fayl olaraq daxil et.
+
+Restoranın öz Instagram və digər rəsmi materialları ictimai şəkildə əlçatan olsa belə, onların sərbəst kommersiya istifadəsinə icazə verildiyini fərz etmə.
+
+İcazəsi təsdiqlənməmiş materialları ayrıca reference-only kateqoriyasında saxla. Lazım olan istifadə icazələrini release blocker kimi qeyd et.
+
+AI-generated vizuallar hazırlanarsa:
+
+- Real restoran interyerini yanlış təqdim etməsin.
+- Mövcud olmayan məhsulu real məhsul kimi göstərməsin.
+- Pizza inqrediyentlərini dəyişdirməsin.
+- Cartoon görünüşlü olmasın.
+- Fotorealistik və vizual olaraq ardıcıl olsun.
+- Konsept vizualı kimi aydın şəkildə qeyd edilsin.
+
+Məhsul assetləri üçün perspektiv, ölçü, işıqlandırma və kölgə standardı müəyyənləşdir.
+
+Assetlər hazır olmadan Codex-ə yalnız boş placeholder-larla sayt hazırlatmaqla kifayətlənmə.
+
+## 10. Technical Stack
+
+Frontend:
+
+- React.
+- JavaScript only.
+- Vite.
+- Pure CSS.
+- Modern CSS architecture.
+- CSS custom properties.
+- GSAP, where appropriate.
+- Three.js or React Three Fiber, only if justified.
+- Semantic HTML.
+- Responsive layout.
+
+TypeScript istifadə etmə.
+
+Lazımsız dependency-lər və ağır UI framework-lər istifadə etmə.
+
+Bootstrap, Material UI, hazır restaurant template-ləri və generic component kit-lərdən istifadə etmə.
+
+Backend və CMS üçün ayrıca, sadə və genişləndirilə bilən arxitektura müəyyənləşdir.
+
+Mümkün yanaşma:
+
+- Next.js JavaScript-based backend/CMS.
+- Menu management.
+- Product management.
+- Price management.
+- Category management.
+- Opening hours management.
+- Restaurant information management.
+- Image management.
+- Featured items management.
+
+Lakin ilkin satış demosunun işləməsi üçün real restoran backend girişləri və ya xarici servislərin credentials-ları tələb olunmamalıdır.
+
+Demo data layer gələcək production CMS ilə problemsiz əvəz edilə bilməlidir.
+
+Restoran tərəfindən təsdiqlənməmiş rezervasiya, ödəniş və sifariş sistemlərini işlək production funksiyası kimi təqdim etmə.
+
+Mövcud platformalara düzgün keçidlər və ya təsdiqlənmiş inteqrasiyalar istifadə et.
+
+## 11. Responsive & Performance Requirements
+
+Sayt bütün əsas ekran ölçülərində real şəkildə yoxlanmalıdır:
+
+- 320px.
+- 375px.
+- 390px.
+- 430px.
+- 768px.
+- 1024px.
+- 1280px.
+- 1440px.
+- 1920px.
+- Ultrawide displays.
+
+Xüsusi diqqət:
+
+- Navbar.
+- Mobile navigation.
+- Hero composition.
+- Product scale.
+- Image positioning.
+- 3D canvas sizing.
+- Touch interaction.
+- GSAP animation lifecycle.
+- Orientation changes.
+- Safari compatibility.
+- Chrome compatibility.
+- Low-performance mobile devices.
+- Retina screens.
+
+Desktop dizaynını sadəcə kiçildərək mobil versiya yaratma.
+
+Mobil istifadəçi üçün ayrıca keyfiyyətli kompozisiya və interaction sistemi qur.
+
+Performans hədəfləri:
+
+- LCP ≤ 2.5s, uyğun real test şəraitində.
+- CLS ≤ 0.1.
+- INP ≤ 200ms, ölçülə bildiyi şəraitdə.
+- Optimized initial bundle.
+- Lazy-loaded heavy assets.
+- Responsive image loading.
+- GPU-friendly animations.
+- Proper animation cleanup.
+- No unnecessary continuous rendering.
+- No layout shifting during product transitions.
+
+Lighthouse və lokal test nəticələri ilə real production Core Web Vitals göstəricilərini qarışdırma.
+
+## 12. SEO, Accessibility & Localization
+
+Sayt restoran üçün real marketing vasitəsi olmalıdır.
+
+Planlaşdır:
+
+- Latvian and English language support.
+- Local SEO.
+- Restaurant structured data.
+- Menu metadata.
+- Open Graph images.
+- Social sharing.
+- Sitemap.
+- Robots configuration.
+- Canonical URLs.
+- Accurate address and business information.
+- Accessible navigation.
+- Keyboard support.
+- Focus states.
+- Image alternative text.
+- Color contrast.
+- Reduced-motion support.
+- Proper heading hierarchy.
+- Accessible interactive controls.
+
+WCAG 2.2 AA səviyyəsini hədəflə.
+
+Satış demosu üçün noindex konfiqurasiyası hazırla ki, restoran sahibinin icazəsi olmadan rəsmi sayt kimi axtarış sistemlərində indekslənməsin.
+
+Production SEO konfiqurasiyasını ayrıca sənədləşdir.
+
+## 13. Conversion & Business Value
+
+Saytın kommersiya dəyərini yalnız dizaynla məhdudlaşdırma.
+
+Araşdır:
+
+- Google-dan birbaşa müştəri əldə etmək.
+- Restoranın öz rəqəmsal kanalına sahib olması.
+- Menyunun asan tapılması.
+- Turistlər üçün ingilis dilində məlumatlar.
+- Birbaşa sifariş potensialı.
+- Mövcud çatdırılma platformalarına düzgün yönləndirmə.
+- Rezervasiya imkanları.
+- Sosial media trafikinin çevrilməsi.
+- Menyu və qiymətlərin asan idarə olunması.
+- Təkrar müştərilər üçün gələcək imkanlar.
+
+Hər əsas veb-sayt bölməsinin biznes üçün hansı dəyəri yaratdığını qeyd et.
+
+Real statistik məlumat olmadan satış artımı, gəlir artımı və conversion rate haqqında zəmanətli rəqəmlər uydurma.
+
+## 14. Codex Development Package
+
+Mənə sadəcə uzun mətn və ya ümumi prompt vermə.
+
+Araşdırmadan sonra Codex-ə birbaşa təqdim edə biləcəyim tam, strukturlaşdırılmış, ZIP formatında endirilə bilən development paketi hazırla.
+
+Tövsiyə olunan struktur:
+
+```
+Buono_Buono_Pizza_Development_Pack/
+│
+├── START_HERE.md
+├── CODEX_MASTER_PROMPT.md
+├── AGENTS.md
+├── README.md
+│
+├── research/
+│   ├── business-research.md
+│   ├── brand-audit.md
+│   ├── customer-insights.md
+│   ├── digital-presence-audit.md
+│   ├── competitor-analysis.md
+│   ├── reference-websites.md
+│   ├── business-opportunities.md
+│   └── verified-sources.md
+│
+├── design/
+│   ├── creative-direction.md
+│   ├── selected-concept.md
+│   ├── design-system.md
+│   ├── typography.md
+│   ├── color-palette.md
+│   ├── layout-specification.md
+│   ├── desktop-wireframes.md
+│   ├── mobile-wireframes.md
+│   ├── component-specifications.md
+│   └── mockups/
+│
+├── experience/
+│   ├── signature-experience.md
+│   ├── motion-system.md
+│   ├── animation-timeline.md
+│   ├── 3d-implementation.md
+│   ├── interaction-specification.md
+│   └── fallback-strategy.md
+│
+├── assets/
+│   ├── approved/
+│   ├── reference-only/
+│   ├── concept-visuals/
+│   ├── products/
+│   ├── ingredients/
+│   ├── restaurant/
+│   ├── textures/
+│   ├── icons/
+│   ├── asset-manifest.csv
+│   └── asset-production-guide.md
+│
+├── data/
+│   ├── menu.json
+│   ├── restaurant.json
+│   ├── products.json
+│   ├── localization-lv.json
+│   ├── localization-en.json
+│   └── data-verification.json
+│
+├── architecture/
+│   ├── technical-architecture.md
+│   ├── frontend-architecture.md
+│   ├── backend-cms-plan.md
+│   ├── data-contracts.md
+│   ├── performance-strategy.md
+│   └── seo-accessibility.md
+│
+├── development/
+│   ├── implementation-phases.md
+│   ├── requirement-ledger.md
+│   ├── acceptance-criteria.md
+│   └── release-checklist.md
+│
+├── qa/
+│   ├── visual-qa.md
+│   ├── responsive-testing.md
+│   ├── functionality-testing.md
+│   ├── performance-testing.md
+│   ├── accessibility-testing.md
+│   └── definition-of-done.md
+│
+└── commercial/
+    ├── value-proposition.md
+    ├── demo-presentation-plan.md
+    ├── pricing-strategy.md
+    ├── client-pitch-en.md
+    └── client-pitch-lv.md
+```
+
+Strukturu lazım olduqda təkmilləşdir.
+
+Heç bir faylı sadəcə adını yaratmaq üçün boş saxlama.
+
+JSON və CSV faylları real şəkildə parse edilə bilən formatda olmalıdır.
+
+Əldə edilə bilməyən məlumat və assetlər üçün status, səbəb və həll planı göstər.
+
+## 15. Codex Master Prompt Requirements
+
+Development paketi ilə birlikdə ayrıca, tam professional, ingilis dilində Codex Master Prompt hazırla.
+
+Bu prompt Codex-ə aşağıdakıları aydın şəkildə izah etməlidir:
+
+- Layihənin kommersiya məqsədi.
+- Restoranın real brend kimliyi.
+- Seçilmiş creative direction.
+- Dizayn sistemi.
+- Bütün development paketindən necə istifadə etməli olduğu.
+- Assetlərin necə istifadə ediləcəyi.
+- Frontend və backend arxitekturası.
+- Signature interactive experience.
+- Motion system.
+- Responsive davranış.
+- Performance requirements.
+- SEO requirements.
+- Accessibility requirements.
+- Acceptance criteria.
+- Testing workflow.
+- Definition of Done.
+
+Codex-ə tapşır ki, layihəyə başlamazdan əvvəl bütün əsas sənədləri oxusun, asset manifestini yoxlasın və implementation plan yaratsın.
+
+Mövcud quraşdırılmış Codex skill-ləri faktiki əlçatan olduqda istifadə etsin, xüsusilə creative web development, frontend engineering, 3D, motion design, UX/UI və browser QA skill-lərindən.
+
+Əlçatan olmayan skill-i istifadə etdiyini iddia etməsin.
+
+AGENTS.md və persistent implementation ledger vasitəsilə yeni sessiyalarda layihənin konteksti qorunsun.
+
+Token və context istifadəsini optimallaşdırsın, lakin keyfiyyəti azaltmasın.
+
+Codex yalnız plan yazmaqla dayanmasın. Real işlək veb-saytı implementasiya etsin, işə salsın, test etsin və müəyyən edilmiş problemləri düzəltsin.
+
+Sadə HTML prototip hazırlayaraq layihəni tamamlanmış hesab etməsin.
+
+## 16. Mandatory Visual QA
+
+Codex üçün ən vacib tələblərdən biridir.
+
+Sayt hazır olduqdan sonra real browser-də açılmalı və vizual olaraq yoxlanmalıdır.
+
+Sadəcə build-in uğurlu olması kifayət deyil.
+
+Codex:
+
+- Playwright və ya əlçatan browser automation vasitəsindən istifadə etməlidir.
+- Desktop və mobile screenshot-ları yaratmalıdır.
+- Screenshot-ları faktiki olaraq vizual analiz etməlidir.
+- Dizayn referansları ilə nəticəni müqayisə etməlidir.
+- Layout problemlərini düzəltməlidir.
+- Hero section-u ayrıca yoxlamalıdır.
+- Məhsul keçidlərini test etməlidir.
+- 3D və 2.5D kompozisiyanı yoxlamalıdır.
+- Animasiya timing-lərini test etməlidir.
+- Navbar active state-i yoxlamalıdır.
+- Mobile menu-nu test etməlidir.
+- Bütün CTA-ları yoxlamalıdır.
+- Console errors və network errors-u yoxlamalıdır.
+- Accessibility testləri aparmalıdır.
+- Performance testləri aparmalıdır.
+
+Premium dizayn keyfiyyəti əldə olunmayıbsa, avtomatik olaraq layihəni tamamlanmış elan etməməlidir.
+
+Faktiki testlər həyata keçirilə bilmirsə, onları NOT VERIFIED kimi qeyd etməlidir.
+
+## 17. Final Quality Standard
+
+Veb-sayt aşağıdakı üç perspektivdən qiymətləndirilməlidir:
+
+### Restoran sahibi
+
+- Bu mənim restoranımın real ruhunu əks etdirirmi?
+- Brendimi daha prestijli göstərirmi?
+- Bunun üçün pul ödəməyə dəyərmi?
+- Mənə real biznes faydası verirmi?
+- İdarə olunması rahatdırmı?
+
+### Restoran müştərisi
+
+- Bu restoranı ziyarət etmək istəyirəmmi?
+- Pizzalar iştahaaçan görünürmü?
+- Menyunu rahat tapa bilirəmmi?
+- Sayt telefonumda rahat işləyirmi?
+- Sifariş vermək və məkanı tapmaq asandırmı?
+
+### Senior Creative Developer
+
+- Dizayn orijinaldırmı?
+- Art direction ardıcıldırmı?
+- Motion design məqsədyönlüdürmü?
+- 3D təcrübə həqiqətən dəyər yaradırmı?
+- Kod production üçün genişləndirilə biləndirmi?
+- Performans və accessibility nəzərə alınıbmı?
+- Sayt premium agentlik səviyyəsində görünürmü?
+
+Hər perspektiv üzrə acceptance criteria hazırla.
+
+Vizual gözəllik, istifadə rahatlığı, biznes dəyəri və texniki keyfiyyət arasında balans qur.
+
+## 18. Final Commercial Package
+
+Development paketinə əlavə olaraq mənim üçün aşağıdakıları hazırla:
+
+- Restoran sahibinə necə yaxınlaşmalı olduğum.
+- İlk əlaqə üçün professional ingilis dilində mesaj.
+- Latvian dilində əlaqə mesajı.
+- Canlı demo təqdimatının ardıcıllığı.
+- Saytın ən güclü satış arqumentləri.
+- Əsas qiymət təklifi.
+- Alternativ büdcəli təklif.
+- Aylıq maintenance təklifi.
+- Müştərinin mümkün etirazları və cavabları.
+- Müqavilədən əvvəl təsdiqlənməli məsələlər.
+- Asset hüquqları və brend istifadəsi məsələləri.
+- Production-a keçid planı.
+
+Məqsəd aqressiv satış deyil, real dəyəri hazır məhsul vasitəsilə göstərməkdir.
+
+## 19. Execution Instructions
+
+Bütün prosesi özün idarə et.
+
+Məndən hər xırda qərar üçün təsdiq gözləmə. Araşdırma və peşəkar qiymətləndirmə əsasında ən doğru qərarları seç.
+
+Əgər relevant skill-lər quraşdırılıbsa, onları faktiki olaraq yoxla və uyğun olanlardan istifadə et.
+
+Əldə edilə bilən alətlərdən maksimum effektiv şəkildə istifadə et.
+
+Məlumat uydurma.
+
+Mövcud olmayan assetləri hazır kimi göstərmə.
+
+Əlçatan olmayan resursları və bloklayıcı problemləri açıq şəkildə qeyd et.
+
+Mənə yalnız araşdırma nəticələri və ya görüləcək işlərin siyahısı ilə cavab vermə.
+
+Yekunda faktiki olaraq aşağıdakı nəticələri təqdim et:
+
+1. Tam biznes və brend araşdırması.
+2. Əsaslandırılmış creative direction.
+3. Desktop və mobile dizayn konseptləri.
+4. Signature interactive experience planı.
+5. Asset paketi və asset manifest.
+6. Təsdiqlənmiş menyu və biznes məlumatları.
+7. Texniki arxitektura.
+8. Implementation və QA sənədləri.
+9. İngilis dilində Codex Master Prompt.
+10. Tam, endirilə bilən Development Pack ZIP faylı.
+11. Kommersiya və satış strategiyası.
+12. Açıq şəkildə qeyd edilmiş çatışmazlıqlar və production release blockers.
+
+ZIP paketini təqdim etməzdən əvvəl faylların bütövlüyünü, strukturunu, məzmununu və bir-birinə uyğunluğunu yoxla.
+
+Mən bu paketi Codex-ə verdikdə əlavə geniş araşdırmaya və layihənin məqsədini yenidən izah etməyə ehtiyac minimum olmalıdır.
+
+**Əsas prinsip: We are not building another pizza website. We are creating the digital embodiment of Buono Buono Pizza — an authentic, memorable and commercially valuable restaurant experience.**
+
+İndi faktiki araşdırmaya başla və bütün development paketini hazırla.

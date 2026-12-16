@@ -1,0 +1,20 @@
+
+> buono-buono-private@0.1.0 build
+> node scripts/validate.js && vite build
+
+Snapshot valid • 15 items • 4 alpha WebPs • sources, paths and LV/EN checked
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 47 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   1.16 kB │ gzip:  0.65 kB
+dist/assets/burrata-concept-CJEdkqoE.webp       110.51 kB
+dist/assets/buono-buono-concept-DYUngCtb.webp   110.60 kB
+dist/assets/caro-adriano-concept-T7lwvbBO.webp  112.81 kB
+dist/assets/prosciutto-concept-E-GjhTmL.webp    112.89 kB
+dist/assets/index-AfLX4t29.css                   11.42 kB │ gzip:  3.78 kB
+dist/assets/gsap-DkKZwB7F.js                     70.35 kB │ gzip: 27.57 kB
+dist/assets/index-PGNV-PUJ.js                   246.48 kB │ gzip: 77.15 kB
+
+✓ built in 76ms

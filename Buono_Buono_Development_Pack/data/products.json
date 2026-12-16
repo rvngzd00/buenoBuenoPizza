@@ -1,0 +1,36 @@
+{
+  "featuredOrder": [
+    "buono-buono",
+    "prosciutto",
+    "burrata",
+    "caro-adriano"
+  ],
+  "assets": {
+    "buono-buono": {
+      "src": "assets/products/buono-buono-concept.webp",
+      "kind": "AI_CONCEPT_NOT_ACTUAL_PRODUCT",
+      "width": 600,
+      "height": 600
+    },
+    "prosciutto": {
+      "src": "assets/products/prosciutto-concept.webp",
+      "kind": "AI_CONCEPT_NOT_ACTUAL_PRODUCT",
+      "width": 600,
+      "height": 600
+    },
+    "burrata": {
+      "src": "assets/products/burrata-concept.webp",
+      "kind": "AI_CONCEPT_NOT_ACTUAL_PRODUCT",
+      "width": 600,
+      "height": 600
+    },
+    "caro-adriano": {
+      "src": "assets/products/caro-adriano-concept.webp",
+      "kind": "AI_CONCEPT_NOT_ACTUAL_PRODUCT",
+      "width": 600,
+      "height": 600
+    }
+  },
+  "sourceOfTruth": "menu.json",
+  "note": "Resolve IDs against menu.json; do not duplicate prices."
+}

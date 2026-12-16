@@ -1,0 +1,58 @@
+{
+  "name": "Buono Buono Pizza",
+  "address": "Miera iela 10, Rīga, LV-1001, Latvia",
+  "legalAddress": "Miera iela 10 – 3, Rīga, LV-1001",
+  "phone": "+37122314281",
+  "phoneDisplay": "+371 22 314 281",
+  "instagram": "https://www.instagram.com/buonobuonopizza/",
+  "facebook": "https://www.facebook.com/profile.php?id=61556124733886",
+  "directions": "https://www.google.com/maps/search/?api=1&query=Buono+Buono+Pizza+Miera+iela+10+Riga",
+  "operator": {
+    "name": "SIA Labi Labi",
+    "registrationNumber": "40203521247",
+    "foodRegisterNumber": "093633",
+    "incorporated": "2023-11-10"
+  },
+  "timezone": "Europe/Riga",
+  "hours": {
+    "status": "CONFLICTING_UNCONFIRMED",
+    "mon": "17:00–22:00",
+    "tue": null,
+    "wed": "17:00–22:00",
+    "thu": "17:00–22:00",
+    "fri": "17:00–23:00",
+    "sat": "14:00–23:00",
+    "sun": "14:00–21:00",
+    "note": "Secondary sources disagree on Tuesday (closed vs 17–22); older source also lists Monday closed. Confirm all hours before publishing; do not compute open now."
+  },
+  "delivery": {
+    "wolt": null,
+    "bolt": null,
+    "status": "NOT_VERIFIED"
+  },
+  "reservation": {
+    "mode": "phone_inquiry",
+    "bookingEngine": null,
+    "status": "PHONE_PUBLICLY_LISTED_NO_CONFIRMED_BOOKING_ENGINE"
+  },
+  "email": null,
+  "website": null,
+  "websiteStatus": "NO_INDEPENDENT_SITE_FOUND_NOT_PROOF_OF_ABSENCE",
+  "rating": {
+    "value": 4.8,
+    "count": 413,
+    "sourceId": "S08",
+    "checkedAt": "2026-12-15",
+    "displayPolicy": "internal research only until owner approves"
+  },
+  "sources": [
+    "S01",
+    "S04",
+    "S08",
+    "S09",
+    "S14",
+    "S15",
+    "S16",
+    "S17"
+  ]
+}

@@ -1,0 +1,237 @@
+.hero {
+  padding-block: 32px 38px;
+  display: grid;
+  grid-template-columns: 100%;
+  row-gap: 18px;
+}
+h1 {
+  margin-block: 16px 14px;
+  font-size: clamp(2.1rem, 11.35vw, 4.6rem);
+  letter-spacing: -0.048em;
+  line-height: 1.035;
+}
+h1 em {
+  color: var(--terra);
+  letter-spacing: -0.035em;
+}
+:lang(en) h1 {
+  font-size: clamp(2.3rem, 12.05vw, 4.8rem);
+}
+.lead {
+  max-width: 39ch;
+  color: var(--soft);
+  font-size: clamp(1rem, 1.32vw, 1.175rem);
+  line-height: 1.5;
+}
+.signature {
+  width: min(100%, 520px);
+  justify-self: center;
+  align-self: center;
+  text-align: center;
+}
+.scene {
+  position: relative;
+  aspect-ratio: 1;
+  touch-action: pan-y pinch-zoom;
+  isolation: isolate;
+}
+.plate,
+.contact,
+.food,
+.food img {
+  position: absolute;
+  border-radius: 50%;
+}
+.plate {
+  inset: 6%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    #f0dfc4 58%,
+    #ead6b9 61%,
+    #fff4de 65%,
+    #f9ecd4 68%,
+    #dac2a0 69%,
+    #f5e1c1 70%,
+    #af865e 71%
+  );
+  border: 1px solid #bd9975;
+  box-shadow:
+    inset 1px 2px 3px #fff9e8,
+    inset -2px -3px 4px #9f724457,
+    0 2px 3px #633f2955,
+    3px 10px 14px -6px #60371d44,
+    6px 20px 36px -9px #502d1e42;
+}
+.contact {
+  inset: 14% 14% 14%;
+  background: #54270d75;
+  box-shadow:
+    1px 5px 8px #5027069c,
+    3px 10px 16px #542b1361;
+}
+.food {
+  inset: 8%;
+  display: grid;
+  place-items: center;
+}
+.food img {
+  width: 100%;
+  height: auto;
+  inset: 0;
+  border-radius: 0;
+}
+.food .pending {
+  visibility: hidden;
+}
+.food span {
+  font: 400 1.6rem var(--display);
+}
+.food small {
+  display: block;
+  font:
+    600 0.85rem Manrope,
+    sans-serif;
+}
+.inscription {
+  display: none;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  position: relative;
+}
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #927761;
+}
+.count {
+  font-size: 0.81rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.18s;
+}
+.count span {
+  margin-inline: 4px;
+  color: var(--soft);
+}
+.controls[data-loading='true'] .count {
+  color: var(--terra);
+  transition-delay: 0.32s;
+}
+figcaption {
+  font-size: 0.71rem;
+  color: var(--soft);
+  margin-top: 11px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.details {
+  min-height: 196px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.details .dish {
+  margin-top: 10px;
+  font-size: clamp(1.6rem, 2.3vw, 2rem);
+}
+.details .notice {
+  font-size: 0.75rem;
+  color: var(--soft);
+  margin-top: 10px;
+}
+@media (hover: hover) {
+  .controls button:hover {
+    background: var(--terra);
+    color: var(--cream);
+    border-color: var(--terra);
+  }
+}
+@media (min-width: 550px) and (max-width: 899.98px) {
+  .hero {
+    max-width: 620px;
+  }
+  .lead {
+    max-width: 46ch;
+  }
+}
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 47% 53%;
+    grid-template-rows: auto auto;
+    align-content: center;
+    row-gap: clamp(26px, 2.55vw, 42px);
+    padding-block: clamp(32px, 3.2vw, 58px) clamp(36px, 3.5vw, 60px);
+  }
+  .intro {
+    align-self: end;
+  }
+  h1,
+  :lang(en) h1 {
+    margin-block: clamp(20px, 2vw, 32px) clamp(18px, 1.9vw, 28px);
+    font-size: min(5.53vw, 5.53rem);
+    line-height: 1.06;
+  }
+  :lang(en) h1 {
+    font-size: min(6.27vw, 6.27rem);
+    line-height: 1.015;
+  }
+  .intro .links {
+    margin-top: 26px;
+  }
+  .details {
+    width: min(100%, 465px);
+    align-self: start;
+    min-height: 190px;
+  }
+  .signature {
+    grid-area: 1/2/3/3;
+    width: min(93%, 577px);
+    transform: translateX(-2%);
+  }
+  .plate {
+    inset: 5%;
+  }
+  .contact {
+    box-shadow:
+      1px 6px 11px 6px #5027069c,
+      4px 12px 19px 2px #542b135e;
+  }
+  .inscription {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 4%;
+    font: italic 400 clamp(0.95rem, 1.35vw, 1.3rem) var(--display);
+    color: var(--soft);
+    transform: rotate(7deg);
+  }
+  .inscription svg {
+    display: block;
+    margin: 4px 10px 0 auto;
+    width: 46%;
+    height: auto;
+  }
+  .controls {
+    margin-top: 3px;
+  }
+}
+.plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url('../assets/icons/paper.svg');
+  opacity: 0.9;
+}
+@media (max-width: 365px) {
+  .details {
+    min-height: 224px;
+  }
+}

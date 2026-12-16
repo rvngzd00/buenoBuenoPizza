@@ -1,0 +1,146 @@
+.section {
+  padding-block: clamp(48px, 5.4vw, 86px);
+}
+.section h2 {
+  margin-top: 14px;
+}
+.menu {
+  background: var(--cream);
+  border-block: 1px solid var(--rule);
+}
+.menu-head,
+.filters,
+footer .wrap,
+footer .wrap div,
+footer a {
+  display: flex;
+  align-items: center;
+}
+.menu-head {
+  align-items: end;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.filters {
+  gap: 8px;
+}
+.filters button {
+  padding-inline: clamp(18px, 1.7vw, 28px);
+}
+.filters [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+.menu-note {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--soft);
+  margin-top: 20px;
+  max-width: 65ch;
+}
+.category {
+  margin-top: 36px;
+}
+.category .label {
+  color: var(--terra);
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+}
+.category ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  column-gap: 5%;
+}
+.category li {
+  padding-block: 20px 24px;
+  border-top: 1px solid var(--rule);
+}
+.category .ingredients {
+  max-width: 62ch;
+}
+.pair {
+  display: grid;
+  gap: 38px;
+  align-items: center;
+}
+.pair h2 {
+  max-width: 14ch;
+  margin-bottom: 20px;
+}
+.story {
+  background: var(--terra);
+  color: var(--cream);
+}
+.story h2 + p {
+  max-width: 45ch;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+}
+.story img {
+  width: min(88%, 410px);
+  height: auto;
+  justify-self: center;
+}
+address {
+  font-style: normal;
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+address a {
+  display: inline-block;
+  font-weight: 700;
+}
+dl {
+  margin-top: 14px;
+}
+dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  min-height: 48px;
+}
+dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+dd a {
+  display: inline-block;
+  color: var(--terra);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+footer {
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  color: var(--soft);
+  padding: 24px 0 max(24px, env(safe-area-inset-bottom));
+}
+footer .wrap {
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+}
+footer .wrap div {
+  gap: 26px;
+}
+footer a {
+  gap: 6px;
+  min-height: 48px;
+  font-weight: 700;
+}
+@media (min-width: 768px) {
+  .category ul,
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 5%;
+  }
+  .pair h2 {
+    max-width: 12ch;
+  }
+}

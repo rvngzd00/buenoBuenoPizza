@@ -1,0 +1,7 @@
+# Brand audit
+## Observed vs inferred
+S11/S12 menu photos show cream/kraft stock, small uppercase spaced dark lettering, restrained food symbols, category text rotated vertically, and a tactile bound menu. S18 venue photo shows a white irregular mosaic oven, warm wood counter, terracotta wall and ceramic plating; S07 independently describes exposed brick, art and wood tables. S05/S06 report an open working kitchen and wood oven. Reviews describe relaxed hospitality; S13 includes a review mentioning music, but genre/playlists are not confirmed.
+## Brand implications
+Translate material rather than flag iconography: warm paper, oxblood ink, charcoal, fired terracotta, restrained olive accents; generous editorial spacing; menu folio numerals and rules. Palette and typography are *proposals*, not sampled official brand colors. Wordmark in mockups is a typeset temporary restaurant name, never a reconstructed logo. Do not invent brand history, oven model, awards, music identity, packaging or merch.
+## Reference scope
+Instagram and Facebook linked by public directories but direct access was blocked. Feed design, logo exact typeface, packaging and facade were not fully audited. S18 has third-party overlay and is unsuitable for production. Request original logo SVG/PNG, one storefront, 4 interior photos, 2 oven photos, owner-approved product photos and print-menu PDF. Photograph in situ; compare mockup with owner's brand review before replacing provisional tokens.
