@@ -1,11 +1,61 @@
 import { useRef } from 'react'
 import { useLocale } from '../app/LocaleProvider'
-import { number } from '../data/format'
-import { Arrow } from '../components/Arrow'
+import { features } from '../data/localRepository'
+
+export function Choices({ exchange }) {
+  const { t } = useLocale()
+  const { item, select, next } = exchange
+  function navigate(e) {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return
+    e.preventDefault()
+    const buttons = [...e.currentTarget.querySelectorAll('button')]
+    const step = ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1
+    const target = buttons[(buttons.indexOf(e.target) + step + buttons.length) % buttons.length]
+    target.focus()
+    target.click()
+  }
+  return (
+    <div className="choices" role="group" aria-label={t.ui.pick} onKeyDown={navigate}>
+      <span className="label table-name">{t.ui.table}</span>
+      <p className="pick">{t.ui.pick}</p>
+      <div className="controls">
+        {features.map((pizza) => (
+          <button
+            key={pizza.id}
+            data-choice={pizza.id}
+            aria-pressed={item.id === pizza.id}
+            aria-busy={next?.id === pizza.id}
+            onClick={() => select(pizza.id)}
+          >
+            <img
+              src={pizza.preview}
+              alt=""
+              width="128"
+              height="128"
+              fetchPriority="low"
+              onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
+            />
+            <span>{pizza.name}</span>
+            <svg
+              viewBox="0 0 260 80"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M216 10 C159 -6 15 3 6 39 S148 85 228 63 S220 -4 105 6" />
+            </svg>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export function SignatureStage({ exchange }) {
   const { t } = useLocale()
-  const { item, next, index, total, failed, layer, pending, shadow, step, onError } = exchange
+  const { item, next, failed, layer, pending, shadow, step, onError } = exchange
   const start = useRef(null)
   function swipe(e) {
     const from = start.current
@@ -15,24 +65,38 @@ export function SignatureStage({ exchange }) {
     const dy = e.changedTouches[0].clientY - from.clientY
     if (Math.abs(dx) > Math.max(48, Math.abs(dy))) step(dx < 0 ? 1 : -1)
   }
-  function keys(e) {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault()
-      step(e.key === 'ArrowLeft' ? -1 : 1)
-    }
+  function depth(e) {
+    if (
+      e.pointerType !== 'mouse' ||
+      !matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches
+    )
+      return
+    const scene = e.currentTarget
+    const rect = scene.getBoundingClientRect()
+    scene.style.setProperty('--dx', ((e.clientX - rect.x) / rect.width - 0.5) * 8 + 'px')
+    scene.style.setProperty('--dy', ((e.clientY - rect.y) / rect.height - 0.5) * 8 + 'px')
   }
-
   return (
-    <figure className="signature" aria-label={t.signature.label} onKeyDown={keys}>
-      <div
-        className="scene"
-        onTouchStart={(e) => {
-          start.current = e.touches.length === 1 ? e.touches[0] : null
-        }}
-        onTouchEnd={swipe}
-      >
-        <div className="plate" />
-        <div className="contact" ref={shadow} hidden={failed} />
+    <figure
+      className="scene"
+      aria-label={t.ui.table}
+      aria-describedby="disclosure"
+      onPointerMove={depth}
+      onPointerLeave={(e) => {
+        e.currentTarget.style.removeProperty('--dx')
+        e.currentTarget.style.removeProperty('--dy')
+      }}
+      onTouchStart={(e) => {
+        start.current = e.touches.length === 1 ? e.touches[0] : null
+      }}
+      onTouchCancel={() => {
+        start.current = null
+      }}
+      onTouchEnd={swipe}
+    >
+      <div className="plate" />
+      <div className="contact" ref={shadow} hidden={failed} />
+      <div className="depth">
         <div className="food" ref={layer}>
           {failed ? (
             <span>
@@ -43,7 +107,7 @@ export function SignatureStage({ exchange }) {
             <img
               key={item.id}
               {...item.image}
-              fetchPriority={index === 0 ? 'high' : 'auto'}
+              fetchPriority="high"
               alt={t.ui.photo + ' · ' + item.name + ' · ' + t.ui.concept}
               onError={onError}
             />
@@ -59,38 +123,7 @@ export function SignatureStage({ exchange }) {
             />
           )}
         </div>
-        <span className="inscription" aria-hidden="true">
-          {t.signature.heading}
-          <svg
-            width="61"
-            height="42"
-            viewBox="0 0 61 42"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.35"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M57 3Q54 31 5 35m10-9L4 35l13 4" />
-          </svg>
-        </span>
       </div>
-      <div className="controls" data-loading={!!next}>
-        <button onClick={() => step(-1)} aria-label={t.signature.previous}>
-          <Arrow direction="left" />
-        </button>
-        <span className="count">
-          {number(index + 1)} <span>/</span> {number(total)}
-        </span>
-        <button onClick={() => step(1)} aria-label={t.signature.next}>
-          <Arrow direction="right" />
-        </button>
-      </div>
-      <figcaption>
-        {t.signature.imageNote}
-        <br />
-        {t.ui.concept} · {t.ui.difference}
-      </figcaption>
     </figure>
   )
 }

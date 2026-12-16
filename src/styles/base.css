@@ -18,14 +18,16 @@
   font-display: swap;
 }
 :root {
-  --paper: #f3e9d7;
-  --cream: #fff8eb;
-  --ink: #3b211b;
+  --paper: #fcf6e8;
+  --cream: #fffbf0;
+  --ink: #321d16;
   --soft: #6b4e42;
-  --terra: #9c432e;
+  --terra: #a7301d;
   --olive: #46543b;
   --rule: #c9b69c;
-  --ceramic: #e5d2b6;
+  --quick: 170ms;
+  --change: 300ms;
+  --ease: cubic-bezier(0.2, 0.72, 0.24, 1);
   --display: Fraunces, Georgia, serif;
   --gutter: max(18px, 5vw, env(safe-area-inset-left), env(safe-area-inset-right));
   --bar: calc(68px + env(safe-area-inset-top));
@@ -127,24 +129,7 @@ h2 {
   flex-wrap: wrap;
   margin-top: 22px;
 }
-.arrow {
-  flex: none;
-}
-.arrow.left {
-  transform: rotate(180deg);
-}
-.arrow.up,
-.arrow.down {
-  transform: rotate(-45deg);
-  width: 1.04em;
-  height: 1.04em;
-  stroke-width: 2.1;
-}
-.arrow.down {
-  transform: rotate(45deg);
-}
 .button,
-.filters button,
 .toggle {
   display: inline-flex;
   align-items: center;
@@ -155,7 +140,7 @@ h2 {
   font-size: clamp(0.8125rem, 1.15vw, 0.91rem);
   font-weight: 750;
   border: 1px solid #927761;
-  border-radius: 2px;
+  border-radius: 5px;
 }
 .primary {
   transition: background-color 0.18s;
@@ -172,7 +157,7 @@ h2 {
   letter-spacing: -0.026em;
   line-height: 1.17;
 }
-.dish span:last-child {
+.dish > span:last-child {
   font-variant-numeric: lining-nums;
   font-size: 0.92em;
   white-space: nowrap;
@@ -185,8 +170,7 @@ h2 {
 }
 @media (hover: hover) {
   .button:hover,
-  .toggle:hover,
-  .filters button:hover {
+  .toggle:hover {
     background: var(--ink);
     color: var(--cream);
     border-color: var(--ink);
@@ -218,6 +202,7 @@ h2 {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
 body,

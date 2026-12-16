@@ -1,3 +1,4 @@
+import { useProductTransition } from '../hooks/useProductTransition'
 import { LocaleProvider } from './LocaleProvider'
 import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
@@ -7,12 +8,13 @@ import { Story } from '../sections/Story'
 import { Visit } from '../sections/Visit'
 
 export default function App() {
+  const exchange = useProductTransition()
   return (
     <LocaleProvider>
       <Header />
       <main id="content" tabIndex="-1">
-        <Hero />
-        <Menu />
+        <Hero exchange={exchange} />
+        <Menu featured={exchange.item} />
         <Story />
         <Visit />
       </main>

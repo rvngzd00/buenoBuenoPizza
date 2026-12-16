@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '../app/LocaleProvider'
 import { contact } from '../data/localRepository'
 import { useActiveSection } from '../hooks/useActiveSection'
-import { Arrow } from './Arrow'
+import { Icon, OvenMark } from './Icon'
 
 export function Header() {
   const { locale, choose, t } = useLocale()
@@ -12,6 +12,7 @@ export function Header() {
   const panel = useRef(null)
   useEffect(() => {
     if (!open) return
+    document.body.classList.add('nav-open')
     panel.current.querySelector('a').focus({ preventScroll: true })
     const closeOutside = (e) => {
       if (!panel.current.contains(e.target) && !toggle.current.contains(e.target)) setOpen(false)
@@ -29,6 +30,7 @@ export function Header() {
     document.addEventListener('focusin', closeOutside)
     document.addEventListener('keydown', escape)
     return () => {
+      document.body.classList.remove('nav-open')
       desktop.removeEventListener('change', collapse)
       document.removeEventListener('pointerdown', closeOutside)
       document.removeEventListener('focusin', closeOutside)
@@ -36,7 +38,7 @@ export function Header() {
     }
   }, [open])
 
-  const [first, second, category] = contact.name.toLowerCase().split(' ')
+  const [first, second, category] = contact.name.split(' ')
   return (
     <>
       <a className="skip" href="#content">
@@ -45,11 +47,11 @@ export function Header() {
       <header>
         <div className="wrap bar">
           <a href="#home" className="wordmark">
-            {first} <br />
-            {second}{' '}
-            <small>
-              {category} · {contact.address.split(', ')[1]}
-            </small>
+            <OvenMark />
+            <span>
+              {first} {second}
+              <small>{category}</small>
+            </span>
             <span className="sr"> · {t.ui.home}</span>
           </a>
           <div className="actions">
@@ -65,9 +67,9 @@ export function Header() {
                 </button>
               ))}
             </div>
-            <a className="button primary top-call" href={'tel:' + contact.phone}>
+            <a className="button top-call" href={'tel:' + contact.phone}>
+              <Icon name="phone" />
               {t.nav.call}
-              <Arrow />
             </a>
             <button
               ref={toggle}
@@ -93,7 +95,7 @@ export function Header() {
             ))}
             <a className="mobile-call" href={'tel:' + contact.phone} onClick={() => setOpen(false)}>
               {t.nav.call} · {contact.phoneDisplay}
-              <Arrow />
+              <Icon name="phone" />
             </a>
           </nav>
         </div>

@@ -6,81 +6,87 @@ TAP version 13
 # Subtest: actual snapshot passes
 ok 1 - actual snapshot passes
   ---
-  duration_ms: 0.787292
+  duration_ms: 0.831791
   type: 'test'
   ...
 # Subtest: rejects invalid duplicate
 ok 2 - rejects invalid duplicate
   ---
-  duration_ms: 0.2655
+  duration_ms: 0.272917
   type: 'test'
   ...
 # Subtest: rejects invalid source
 ok 3 - rejects invalid source
   ---
-  duration_ms: 0.110917
+  duration_ms: 0.12275
   type: 'test'
   ...
 # Subtest: rejects invalid price
 ok 4 - rejects invalid price
   ---
-  duration_ms: 0.096084
+  duration_ms: 0.271
   type: 'test'
   ...
 # Subtest: rejects invalid image
 ok 5 - rejects invalid image
   ---
-  duration_ms: 0.233958
+  duration_ms: 0.363959
   type: 'test'
   ...
 # Subtest: rejects invalid feature
 ok 6 - rejects invalid feature
   ---
-  duration_ms: 0.084958
+  duration_ms: 0.156292
   type: 'test'
   ...
 # Subtest: rejects invalid locale
 ok 7 - rejects invalid locale
   ---
-  duration_ms: 0.1095
+  duration_ms: 0.145292
   type: 'test'
   ...
 # Subtest: rejects invalid hours
 ok 8 - rejects invalid hours
   ---
-  duration_ms: 0.095916
+  duration_ms: 0.126666
   type: 'test'
   ...
 # Subtest: rejects invalid ingredient
 ok 9 - rejects invalid ingredient
   ---
-  duration_ms: 0.250833
+  duration_ms: 0.279333
   type: 'test'
   ...
 # Subtest: locale shape cannot be replaced with empty strings
 ok 10 - locale shape cannot be replaced with empty strings
   ---
-  duration_ms: 0.250125
+  duration_ms: 0.277416
   type: 'test'
   ...
 # Subtest: localized cents, integers and unknowns
 ok 11 - localized cents, integers and unknowns
   ---
-  duration_ms: 7.847667
+  duration_ms: 8.829625
   type: 'test'
   ...
 # Subtest: wrap, latest intent, failed commit and obsolete event
 ok 12 - wrap, latest intent, failed commit and obsolete event
   ---
-  duration_ms: 0.077292
+  duration_ms: 0.083083
   type: 'test'
   ...
-1..12
-# tests 12
+# Subtest: direct intent supersedes a pending step, unknown choices are ignored
+ok 13 - direct intent supersedes a pending step, unknown choices are ignored
+  ---
+  duration_ms: 0.033292
+  type: 'test'
+  ...
+1..13
+# tests 13
 # suites 0
-# pass 12
+# pass 13
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 75.196042
+# duration_ms 85.535125

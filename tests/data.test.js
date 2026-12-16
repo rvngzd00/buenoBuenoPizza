@@ -45,3 +45,14 @@ test('wrap, latest intent, failed commit and obsolete event', () => {
   assert.equal(c.current, a.target)
   assert.equal(selection(c, { type: 'error', id: s.current }), c)
 })
+test('direct intent supersedes a pending step, unknown choices are ignored', () => {
+  const state = initialSelection(snapshot.products.featuredOrder)
+  const first = selection(state, { type: 'step', direction: 1 })
+  const direct = selection(first, { type: 'select', id: 'caro-adriano' })
+  assert.equal(selection(direct, { type: 'commit', request: first.request }), direct)
+  assert.equal(selection(direct, { type: 'select', id: 'unknown' }), direct)
+  assert.equal(
+    selection(direct, { type: 'commit', request: direct.request }).current,
+    'caro-adriano',
+  )
+})

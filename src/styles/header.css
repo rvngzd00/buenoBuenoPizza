@@ -21,19 +21,33 @@ nav a {
   height: 68px;
 }
 .wordmark {
-  display: block;
-  font: 650 1.48rem/0.76 var(--display);
-  letter-spacing: -0.075em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--terra);
+  font: 700 clamp(1.05rem, 5vw, 1.4rem) / 1 var(--display);
+  letter-spacing: -0.065em;
+}
+.wordmark svg {
+  width: 2em;
 }
 .wordmark small {
-  display: block;
-  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 0.4em;
   font:
-    800 0.46rem/1 Manrope,
-    system-ui,
+    800 0.38em/1 Manrope,
     sans-serif;
+  letter-spacing: 0.36em;
   text-transform: uppercase;
-  letter-spacing: 0.31em;
+}
+.wordmark small::before,
+.wordmark small::after {
+  content: '';
+  width: 19%;
+  border-top: 1px solid;
 }
 .actions {
   gap: 10px;
@@ -100,6 +114,13 @@ nav a[aria-current] {
   text-underline-offset: 6px;
 }
 @media (max-width: 899.98px) {
+  .nav-open {
+    overflow: hidden;
+  }
+  .toggle {
+    border: 0;
+    padding-inline: 0;
+  }
   nav[data-open='true'] {
     display: block;
     position: absolute;
@@ -120,8 +141,16 @@ nav a[aria-current] {
   }
 }
 @media (max-width: 365px) {
+  .wordmark {
+    font-size: 0.96rem;
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .wordmark svg {
+    width: 1.75em;
+  }
   .toggle {
-    padding-inline: 8px;
+    padding-inline: 2px;
     gap: 6px;
     font-size: 0.75rem;
   }
@@ -134,11 +163,7 @@ nav a[aria-current] {
     height: 84px;
   }
   .wordmark {
-    font-size: 1.85rem;
-  }
-  .wordmark small {
-    font-size: 0.565rem;
-    margin-top: 10px;
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
   }
   .toggle,
   .mobile-call {
@@ -148,12 +173,16 @@ nav a[aria-current] {
     order: 1;
     gap: 18px;
   }
+  .top-call {
+    color: var(--terra);
+    border-color: currentColor;
+  }
   .top-call,
   nav {
     display: flex;
   }
   nav {
     gap: clamp(22px, 2.7vw, 46px);
-    margin-left: 5%;
+    margin-left: 1%;
   }
 }

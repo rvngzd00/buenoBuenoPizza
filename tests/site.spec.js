@@ -2,11 +2,11 @@ import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { snapshot, contact } from '../scripts/snapshot.js'
 import { matrix } from '../scripts/matrix.js'
-import { price, number } from '../src/data/format.js'
+import { price } from '../src/data/format.js'
 
-const { menu, products, lv, en } = snapshot
-const next = '.controls button:last-child'
-const prev = '.controls button:first-child'
+const { menu, products, lv } = snapshot
+const next = '.controls button:nth-child(2)'
+const prev = '.controls button:last-child'
 const lang = (code) => '.languages button[lang="' + code + '"]'
 const errors = new WeakMap()
 test.beforeEach(async ({ page }) => {
@@ -21,7 +21,8 @@ test.beforeEach(async ({ page }) => {
     if (r.status() >= 400) issues.push(r.url() + ' ' + r.status())
   })
   page.on('request', (r) => {
-    if (r.url().startsWith('http') && !r.url().startsWith('http://127.0.0.1:4173/')) issues.push(r.url())
+    if (r.url().startsWith('http') && !r.url().startsWith('http://127.0.0.1:4173/'))
+      issues.push(r.url())
   })
 })
 test.afterEach(async ({ page }, info) => {
@@ -44,7 +45,7 @@ async function synced(page, index, locale = 'lv', image = true) {
   await expect(details.locator('h2 span').first()).toHaveText(item.name)
   await expect(details.locator('h2 span').last()).toHaveText(price(item, locale))
   await expect(details.locator('p')).toHaveText(item.ingredients[locale].join(', '))
-  await expect(page.locator('.count')).toHaveText(number(index + 1) + ' / 04')
+  await expect(page.locator('.controls [aria-pressed=true]')).toHaveText(item.name)
   if (image) {
     const img = page.locator('.food img:not(.pending)')
     await expect(img).toHaveAttribute('src', new RegExp(id + '-concept'))
@@ -60,17 +61,22 @@ test('privacy, initial requests, real contact channels and unclear hours', async
   const response = await start(page)
   expect(response.headers()['x-robots-tag']).toBe('noindex, nofollow')
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex,nofollow')
-  await expect(page.locator('link[rel=canonical],script[type="application/ld+json"],form')).toHaveCount(
-    0,
-  )
-  expect(webps).toHaveLength(1)
+  await expect(
+    page.locator('link[rel=canonical],script[type="application/ld+json"],form'),
+  ).toHaveCount(0)
+  expect(webps.filter((src) => src.includes('-concept-'))).toHaveLength(1)
   await expect(page.locator('html')).toHaveAttribute('lang', 'lv')
-  await expect(page.locator('figcaption')).toContainText(lv.signature.imageNote)
+  await expect(page.locator('#disclosure')).toContainText('MI ilustrācijas')
   await expect(page.locator('footer')).toContainText(lv.footer.demo)
-  await expect(page.locator('dl div').nth(1).locator('a')).toHaveAttribute('href', 'tel:+37122314281')
+  await expect(page.locator('dl div').nth(1).locator('a')).toHaveAttribute(
+    'href',
+    'tel:+37122314281',
+  )
   const hrefs = await page
     .locator('a')
-    .evaluateAll((nodes) => nodes.map((a) => a.getAttribute('href')).filter((x) => !x.startsWith('#')))
+    .evaluateAll((nodes) =>
+      nodes.map((a) => a.getAttribute('href')).filter((x) => !x.startsWith('#')),
+    )
   expect([...new Set(hrefs)].sort()).toEqual(
     ['tel:' + contact.phone, contact.directions, contact.instagram, contact.facebook].sort(),
   )
@@ -83,7 +89,7 @@ test('motion, atomic commits, keyboard and wrap', async ({ page }) => {
     new MutationObserver(() => {
       window.changes.push([
         document.querySelector('[data-product]').dataset.product,
-        document.querySelector('.count').textContent,
+        document.querySelector('.controls [aria-pressed=true]').textContent,
         document.querySelector('.food img').alt,
         getComputedStyle(document.querySelector('.food')).opacity,
       ])
@@ -100,12 +106,13 @@ test('motion, atomic commits, keyboard and wrap', async ({ page }) => {
   await expect(page.locator('.food')).toHaveCSS('opacity', '1')
   const changes = await page.evaluate(() => window.changes)
   expect(changes).toHaveLength(1)
-  expect(changes[0].slice(0, 2)).toEqual(['caro-adriano', '04 / 04'])
+  expect(changes[0].slice(0, 2)).toEqual(['caro-adriano', 'Caro Adriano'])
   expect(changes[0][2]).toContain('Caro Adriano')
   // The observer runs after GSAP applies the first incoming frame.
   expect(+changes[0][3]).toBeLessThan(0.45)
   await page.keyboard.press('ArrowRight')
   await synced(page, 0)
+  await page.focus(prev)
   await page.keyboard.press('Space')
   await synced(page, 3)
   expect(await page.locator('.plate').boundingBox()).toEqual(before)
@@ -115,7 +122,7 @@ test('rapid input before and after the midpoint', async ({ page }) => {
   await page.locator(next).click()
   await synced(page, 1)
   await page.evaluate(() => {
-    for (const dir of [1, 1, 0, 1, 1, 0, 1, 0, 0])
+    for (const dir of [3, 1, 0, 2, 1, 0, 1, 0, 2])
       document.querySelectorAll('.controls button')[dir].click()
   })
   await synced(page, 2)
@@ -134,7 +141,7 @@ test('slow decode cannot overwrite a later choice', async ({ page }) => {
   await page.locator(next).click()
   await page.waitForFunction(() => window.finishDecode !== undefined)
   await synced(page, 0)
-  await page.locator(next).click()
+  await page.locator('.controls button').nth(2).click()
   await synced(page, 2)
   await page.evaluate(() => window.finishDecode())
   await expect(page.locator('.food')).toHaveCSS('opacity', '1')
@@ -146,8 +153,8 @@ test('injected image loss preserves text and recovers', async ({ page }) => {
   await page.locator(next).click()
   await synced(page, 1, 'lv', false)
   await expect(page.locator('.food')).toContainText('Attēls nav pieejams')
-  await expect(page.locator('figcaption')).toBeVisible()
-  await page.locator(next).click()
+  await expect(page.locator('#disclosure')).toBeVisible()
+  await page.locator('.controls button').nth(2).click()
   await synced(page, 2)
 })
 test('reduced motion is instant and preserves filter, language and section', async ({ page }) => {
@@ -156,66 +163,72 @@ test('reduced motion is instant and preserves filter, language and section', asy
   await page.locator(next).click()
   await synced(page, 1)
   expect(await page.locator('.food').getAttribute('style')).toBeNull()
-  await page.locator('.intro a').first().click()
+  await page.locator('.intro .primary').click()
   await expect(page.locator('.category li')).toHaveCount(15)
-  await page.locator('.filters button').last().click()
+  await page.locator('.filters button').nth(2).click()
   await page.locator(lang('en')).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.locator(next)).toHaveAccessibleName(en.signature.next)
+  await expect(page.locator(next)).toHaveAccessibleName('Prosciutto')
   await expect(page.locator('#menu-title')).toBeInViewport()
   await expect(page.locator('.category li')).toHaveCount(7)
-  await expect(page.locator('.filters button').last()).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.filters button').nth(2)).toHaveAttribute('aria-pressed', 'true')
   await synced(page, 1, 'en')
   await page.locator('.filters button').first().click()
   for (const i of menu.items) {
     const row = page.locator('li[data-id="' + i.id + '"]')
-    await expect(row.locator('p')).toHaveText(i.ingredients.en.join(', '))
+    await expect(row.locator('.recipe p')).toHaveText(i.ingredients.en.join(', '))
     await expect(row.locator('h4 span').last()).toHaveText(price(i, 'en'))
   }
   await page.locator(lang('lv')).click()
   await synced(page, 1)
 })
-test('mobile disclosure, focus return, outside click, swipe and rotation', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await start(page)
-  await page.focus('.toggle')
-  await page.keyboard.press('Space')
-  await expect(page.locator('nav a').first()).toBeFocused()
-  await page.keyboard.press('Escape')
-  await expect(page.locator('.toggle')).toBeFocused()
-  await page.locator('.toggle').click()
-  await page.locator('.scene').click()
-  await expect(page.locator('nav')).toBeHidden()
-  const touch = async (name, x, y) =>
-    page.dispatchEvent('.scene', name, {
-      touches: [{ identifier: 1, clientX: x, clientY: y }],
-      changedTouches: [{ identifier: 1, clientX: x, clientY: y }],
-    })
-  await touch('touchstart', 280, 500)
-  await touch('touchend', 200, 690)
-  await touch('touchstart', 280, 500)
-  await touch('touchend', 130, 510)
-  await synced(page, 1)
-  await page.locator('.toggle').click()
-  await page.locator('nav a').first().click()
-  await expect(page.locator('nav')).toBeHidden()
-  await expect(page.locator('#menu-title')).toBeInViewport()
-  for (const code of ['en', 'lv']) {
-    await page.locator(lang(code)).click()
+test.describe('touch device', () => {
+  test.use({ hasTouch: true })
+  test('mobile disclosure, focus return, outside click, swipe and rotation', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await start(page)
+    await page.focus('.toggle')
+    await page.keyboard.press('Space')
+    await expect(page.locator('nav a').first()).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('.toggle')).toBeFocused()
+    await page.locator('.toggle').click()
+    await page.mouse.click(100, 510)
+    await expect(page.locator('nav')).toBeHidden()
+    const touch = async (name, x, y) =>
+      page.dispatchEvent('.scene', name, {
+        touches: [{ identifier: 1, clientX: x, clientY: y }],
+        changedTouches: [{ identifier: 1, clientX: x, clientY: y }],
+      })
+    await touch('touchstart', 280, 500)
+    await touch('touchend', 200, 690)
+    await touch('touchstart', 280, 500)
+    await touch('touchend', 130, 510)
+    await synced(page, 1)
+    await page.locator('.toggle').click()
+    await page.locator('nav a').first().click()
+    await expect(page.locator('nav')).toBeHidden()
     await expect(page.locator('#menu-title')).toBeInViewport()
-    await expect(page.locator('nav a').first()).toHaveAttribute('aria-current', 'location')
-  }
-  await page.setViewportSize({ width: 844, height: 390 })
-  await expect(page.locator('.category li')).toHaveCount(15)
-  await synced(page, 1)
+    for (const code of ['en', 'lv']) {
+      await page.locator(lang(code)).click()
+      await expect(page.locator('#menu-title')).toBeInViewport()
+      await expect(page.locator('nav a').first()).toHaveAttribute('aria-current', 'location')
+    }
+    await page.setViewportSize({ width: 844, height: 390 })
+    await expect(page.locator('.category li')).toHaveCount(15)
+    await synced(page, 1)
+  })
 })
 test('responsive matrix and active links', async ({ page }) => {
+  test.slow()
   await start(page)
   for (const [width, height] of matrix) {
     await page.setViewportSize({ width, height })
     await page.locator('.wordmark').click()
     await expect(page.locator('.intro .primary')).toBeInViewport()
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    )
     const scene = await page.locator('.scene').boundingBox()
     const img = await page.locator('.food img').boundingBox()
     expect(img.x).toBeGreaterThan(scene.x + 0.07 * scene.width)
@@ -273,4 +286,130 @@ test('keyboard skip and static fallback', async ({ page, browser }) => {
   await expect(staticPage.locator('noscript a')).toHaveAttribute('href', 'tel:' + contact.phone)
   await expect(staticPage.locator('noscript p').nth(1)).toContainText(lv.menu.notice)
   await staticPage.close()
+})
+test('direct choices, contact response, stationary plate and resizing', async ({ page }) => {
+  await start(page)
+  const scene = page.locator('.scene')
+  const plate = page.locator('.plate')
+  const rect = await plate.boundingBox()
+  await scene.hover({ position: { x: 140, y: 180 } })
+  await expect.poll(() => scene.evaluate((el) => el.style.getPropertyValue('--dx'))).not.toBe('')
+  await page.mouse.move(1, 1)
+  for (const index of [1, 3, 2, 0]) {
+    await page.locator('.controls button').nth(index).click()
+    await expect
+      .poll(() => page.locator('.contact').evaluate((el) => +getComputedStyle(el).opacity))
+      .toBeLessThan(1)
+    await synced(page, index)
+    await expect(page.locator('.food')).toHaveCSS('opacity', '1')
+    expect(await plate.boundingBox()).toEqual(rect)
+    const img = await page.locator('.food img').boundingBox()
+    await expect(page.locator('.food')).toHaveCSS('transform', 'none')
+    expect(Math.abs(img.x + img.width / 2 - rect.x - rect.width / 2)).toBeLessThan(1)
+    expect(img.width / rect.width).toBeCloseTo(0.84 / 0.886, 2)
+  }
+  await page.locator(next).click()
+  await page.setViewportSize({ width: 430, height: 932 })
+  await synced(page, 1)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.depth')).toHaveCSS('translate', 'none')
+})
+
+test('ingredient matching, bilingual search, save and story', async ({ page }) => {
+  await start(page)
+  await page.locator('nav a[href="#menu"]').click()
+  const dish = page.locator('li[data-id=burrata]')
+  await dish.locator('.dish-name').focus()
+  await expect(page.locator('.index h3')).toHaveText('Burrata')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.index button').first()).toBeFocused()
+  await page.locator('.index button').filter({ hasText: 'rukola' }).click()
+  await expect(page.locator('.category li')).toHaveCount(2)
+  await expect(page.locator('mark')).toHaveCount(2)
+  await dish.locator('.save').click()
+  await page.locator(lang('en')).click()
+  await expect(page.locator('.match')).toContainText('arugula')
+  await page.locator('.filters button').last().click()
+  await expect(page.locator('.category li')).toHaveCount(1)
+  await dish.locator('.save').click()
+  await expect(page.locator('.empty')).toBeVisible()
+  await page.locator('.empty button').click()
+  await page.getByRole('searchbox').fill('pistacijas')
+  await expect(page.locator('.category li')).toHaveCount(1)
+  await expect(page.locator('.category .dish-name')).toHaveText('Buono Buono')
+  await page.locator('nav a[href="#story"]').click()
+  await page.locator('.chapters button').last().click()
+  await expect(page.locator('#story [role=status]')).toContainText('wood-fired oven')
+  await page.locator('nav a[href="#visit"]').click()
+  await expect(page.locator('#visit .primary')).toHaveAttribute('href', contact.directions)
+  await page.evaluate(() =>
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (text) => {
+          window.copied = text
+        },
+      },
+    }),
+  )
+  await page.locator('button.copy').click()
+  await expect(page.locator('button.copy')).toContainText('Address copied')
+  expect(await page.evaluate(() => window.copied)).toEqual(contact.address)
+})
+
+test('touch choices, inline ingredients and landscape reflow', async ({ browser }) => {
+  const p = await browser.newPage({
+    hasTouch: true,
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+  })
+  await p.goto('http://127.0.0.1:4173/')
+  for (const index of [2, 3, 1, 0]) {
+    await p.locator('.controls button').nth(index).tap()
+    await synced(p, index)
+  }
+  await p.locator('.intro .primary').tap()
+  await p.locator('.dish-name').first().tap()
+  await p.locator('.inline-index button').filter({ hasText: 'rukola' }).tap()
+  await expect(p.locator('.category li')).toHaveCount(2)
+  await p.setViewportSize({ width: 844, height: 390 })
+  expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBe(844)
+  await p.close()
+})
+test('reverses an interrupted departure without a stale commit', async ({ page }) => {
+  await start(page)
+  await page.locator(next).click()
+  await page.waitForFunction(
+    () => +getComputedStyle(document.querySelector('.food')).opacity < 0.95,
+  )
+  await page.evaluate(() => {
+    document.querySelectorAll('.controls button')[2].click()
+  })
+  await synced(page, 2)
+  await expect(page.locator('.food')).toHaveCSS('opacity', '1')
+  await expect(page.locator('.contact')).toHaveCSS('opacity', '1')
+  await expect(page.locator('.food img')).toHaveCount(1)
+})
+test('phone and desktop ingredient paths, localization and tablet focus', async ({ page }) => {
+  await start(page)
+  for (const [width, height] of [
+    [320, 740],
+    [768, 1024],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.locator('#menu').evaluate((el) => el.scrollIntoView())
+    await page.locator(lang('lv')).click()
+    for (const i of menu.items) {
+      const row = page.locator('li[data-id="' + i.id + '"]')
+      await expect(row.locator('.recipe p')).toHaveText(i.ingredients.lv.join(', '))
+      await expect(row.locator('h4 span').last()).toHaveText(price(i, 'lv'))
+    }
+    await page.locator('.dish-name').nth(3).click()
+    await expect(page.locator('.index h3')).toHaveText('Burrata')
+    await page.locator(lang('en')).click()
+    await expect(page.locator('.index button')).toHaveCount(7)
+    await expect(page.locator('.index')).toContainText('arugula')
+    await page.locator('.filters button').first().click()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+  }
 })

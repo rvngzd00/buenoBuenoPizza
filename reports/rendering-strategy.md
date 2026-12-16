@@ -1,0 +1,5 @@
+# Rendering decision
+
+Four overhead 600px cutouts provide a single view. There is no scanned crust, side view, depth map, reflectance data or licensed food mesh. A WebGL plane would reveal its flatness with camera travel. Three.js could light a modeled plate, but adds a context, textures and lifecycle work for a static circle. React Three Fiber would add another reconciler without filling the missing geometry. A hybrid photo and modeled plate introduces lighting mismatch and still needs an HTML fallback. CSS 3D perspective on flat food also distorts its circumference.
+
+Use photographic 2.5D. Keep a fixed CSS ceramic rim, cast and contact shadows, alpha food and optional pointer depth in parallel planes. Use dynamic GSAP for a short exchange and CSS for local feedback. Decode before departure. Commit once while the old food is invisible. Reduced motion, failed motion imports and touch retain the ordinary HTML controls. No camera, shader loop, ScrollTrigger or automatic cycling. Revisit real geometry only after approved multi-angle capture.

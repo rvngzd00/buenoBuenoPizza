@@ -24,10 +24,18 @@ for (const engine of [chromium, webkit]) {
         scale: 'css',
       })
     }
+    const jump = (id) => p.locator('#' + id).evaluate((el) => el.scrollIntoView())
     await p.goto('http://127.0.0.1:4173/')
     await p.locator('.food img').evaluate((img) => img.decode())
     await save('lv-hero')
+    // Bring lazy artwork into view first, then restore the top for full captures.
+    await jump('story')
+    await p.locator('.story img').evaluate((img) => img.decode())
+    await jump('home')
     await save('lv-full', true)
+    await jump('menu')
+    await save('lv-menu')
+    await jump('home')
     if ([390, 1440].includes(width)) {
       if (width === 390) {
         await p.locator('.toggle').click()
@@ -38,14 +46,48 @@ for (const engine of [chromium, webkit]) {
       await save('en-hero')
       await save('en-full', true)
       for (const id of snapshot.products.featuredOrder.slice(1)) {
-        await p.locator('.controls button').last().click()
+        await p.locator('[data-choice="' + id + '"]').click()
+        if (id === 'prosciutto' && engine === chromium) {
+          await p.waitForFunction(
+            () => +getComputedStyle(document.querySelector('.food')).opacity < 0.95,
+          )
+          await save('departure')
+          await p.locator('[data-product="' + id + '"]').waitFor()
+          await save('arrival')
+        }
         await p.locator('[data-product="' + id + '"]').waitFor()
-        await p.waitForFunction(() => getComputedStyle(document.querySelector('.food')).opacity === '1')
+        await p.waitForFunction(
+          () => getComputedStyle(document.querySelector('.food')).opacity === '1',
+        )
         await save('en-' + id)
       }
       await p.locator('.intro .primary').click()
-      await p.locator('.filters button').last().click()
+      await p.locator('.filters button').nth(2).click()
       await save('en-pasta')
+      await p.locator('.filters button').first().click()
+      await p.locator('.save').first().click()
+      await p.locator('.dish-name').first().click()
+      if (width === 390)
+        await p
+          .locator('.category')
+          .first()
+          .evaluate((el) => el.scrollIntoView())
+      await save('en-index')
+      await p.locator('.index button').filter({ hasText: 'arugula' }).click()
+      await save('en-match')
+      await p.locator('.filters button').last().click()
+      await save('en-saved')
+      await jump('story')
+      await p.locator('.chapters button').last().click()
+      await p.waitForTimeout(500)
+      await save('en-story')
+      await jump('visit')
+      await save('en-visit')
+      if (width === 390) {
+        await p.setViewportSize({ width: 844, height: 390 })
+        await jump('home')
+        await save('en-landscape')
+      }
     }
     await p.close()
   }

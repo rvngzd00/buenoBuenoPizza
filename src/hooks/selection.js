@@ -5,6 +5,9 @@ export function initialSelection(ids) {
 export function selection(state, action) {
   const { ids, target, request } = state
   switch (action.type) {
+    case 'select':
+      if (!ids.includes(action.id) || target === action.id) return state
+      return { ...state, target: action.id, request: request + 1 }
     case 'step': {
       const index = (ids.indexOf(target) + action.direction + ids.length) % ids.length
       return { ...state, target: ids[index], request: request + 1 }

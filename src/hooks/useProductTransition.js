@@ -11,6 +11,8 @@ export function useProductTransition() {
   const layer = useRef(null)
   const pending = useRef(null)
   const shadow = useRef(null)
+  const animation = useRef(null)
+  useLayoutEffect(() => () => animation.current?.finish(), [])
   const step = (direction) => dispatch({ type: 'step', direction })
 
   // Only a new intent starts an exchange. A midpoint commit must not cancel its entrance.
@@ -21,6 +23,9 @@ export function useProductTransition() {
     let stale = false
     let timeline
     let context
+    let resetLayers
+    let resolveMotion
+    let controller
     let decoded = false
     let broken = false
     let committed = false
@@ -29,13 +34,19 @@ export function useProductTransition() {
       committed = true
       flushSync(() => dispatch({ type: 'commit', request, failed: broken }))
     }
-    const stop = () => {
+    // A superseded exit returns to rest. A committed arrival lands before the
+    // latest decoded request departs. Neither case snaps a partly visible layer.
+    const finish = () => {
+      if (!controller || animation.current !== controller) return
+      animation.current = null
       timeline?.kill()
-      context?.revert()
+      context?.kill()
+      resetLayers()
+      resolveMotion()
     }
     const reduce = () => {
       if (media.matches) {
-        stop()
+        animation.current?.finish()
         if (decoded) commit()
       }
     }
@@ -50,26 +61,68 @@ export function useProductTransition() {
       decoded = true
       if (media.matches || !motion) return commit()
       const module = await motion
+      await animation.current?.finished
       if (stale || committed) return
       if (!module || media.matches) return commit()
       const { gsap } = module
+      const mobile = matchMedia('(max-width: 899px)').matches
+      const lift = mobile ? 0.16 : 0.22
+      const settle = mobile ? 0.32 : 0.42
+      const distance = mobile ? 4 : 6
+      // These two wrappers own no other inline styles. Clear GSAP's cached
+      // transform too, including the midpoint set on a reversed timeline.
+      const layers = [layer.current, shadow.current]
+      resetLayers = () => gsap.set(layers, { clearProps: 'all' })
+      controller = {
+        finish,
+        finished: new Promise((resolve) => {
+          resolveMotion = resolve
+        }),
+      }
+      animation.current = controller
       context = gsap.context(() => {
         timeline = gsap
-          .timeline()
+          .timeline({ onComplete: finish, onReverseComplete: finish })
           .to(
             layer.current,
-            { duration: 0.18, opacity: 0, scale: 0.97, x: -12, rotation: -2, ease: 'power2.in' },
+            {
+              duration: lift,
+              opacity: 0,
+              scale: 1.025,
+              xPercent: -distance,
+              yPercent: -2,
+              rotation: -4,
+              ease: 'power2.in',
+            },
             0,
           )
-          .to(shadow.current, { duration: 0.18, opacity: 0.32 }, 0)
-          .call(commit, [], 0.18)
-          .set(layer.current, { x: 12, rotation: 2 }, 0.18)
+          .to(shadow.current, { duration: lift, opacity: 0, xPercent: -distance, scale: 1.045 }, 0)
+          .call(commit, [], lift)
+          .set(layer.current, { xPercent: distance, rotation: 4 }, lift)
           .to(
             layer.current,
-            { duration: 0.3, opacity: 1, scale: 1, x: 0, rotation: 0, ease: 'power2.out' },
-            0.18,
+            {
+              duration: settle,
+              opacity: 1,
+              scale: 1,
+              xPercent: 0,
+              yPercent: 0,
+              rotation: 0,
+              ease: 'power2.out',
+            },
+            lift,
           )
-          .to(shadow.current, { duration: 0.3, opacity: 1 }, 0.18)
+          .to(
+            shadow.current,
+            {
+              duration: settle,
+              opacity: 1,
+              startAt: { xPercent: distance },
+              xPercent: 0,
+              scale: 1,
+            },
+            lift,
+          )
       }, layer)
     }
     media.addEventListener('change', reduce)
@@ -77,15 +130,17 @@ export function useProductTransition() {
     return () => {
       stale = true
       media.removeEventListener('change', reduce)
-      stop()
+      if (timeline && animation.current === controller && !committed) {
+        if (timeline.time() === 0) finish()
+        else timeline.reverse()
+      }
     }
   }, [request])
 
   return {
     item: features.find((item) => item.id === current),
     next: target === current ? null : features.find((item) => item.id === target),
-    index: ids.indexOf(current),
-    total: ids.length,
+    select: (id) => dispatch({ type: 'select', id }),
     failed,
     layer,
     pending,

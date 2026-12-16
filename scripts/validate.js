@@ -15,6 +15,7 @@ for (const line of manifest.trim().split(/\r?\n/).slice(1)) {
   const [path, kind] = line.split(',')
   if (!path) continue
   const original = readFileSync(root + path)
+  if (path.startsWith('../')) assert.equal(original.length, Number(line.split(',').at(-1)), path)
   if (['concept_product', 'original_decor'].includes(kind)) {
     assert(original.equals(readFileSync('src/' + path)), path)
     if (kind === 'concept_product') {

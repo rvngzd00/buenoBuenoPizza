@@ -70,7 +70,7 @@ for (const profile of profiles) {
       }
       window.lab.longTasks = []
       requestAnimationFrame(record)
-      document.querySelector('.controls button:last-child').click()
+      document.querySelector('.controls button:nth-child(2)').click()
     })
     await page.waitForFunction(
       () =>
