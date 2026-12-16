@@ -1,10 +1,10 @@
 # Buono Buono Pizza · At our table
 
-A private, independent bilingual concept for a Riga pizzeria. The default language is Latvian. The menu is a partial snapshot and the four food images, tabletop and oven print are clearly labelled concept art. No restaurant endorsement or public release is implied.
+A private, independent Latvian, English and Russian concept for a Riga pizzeria. The default language is Latvian. The menu is a partial snapshot and all 15 food images, tabletop and oven print are clearly labelled concept art. No restaurant endorsement or public release is implied.
 
 ## The Buono Table
 
-Choose by name, swipe the plate or use keyboard arrows on a choice. Open the menu to filter, search, save dishes in memory and find other dishes that list an ingredient. On phones, tap the dish name to expand the index. Review the [baseline](reports/redesign-audit.md), [art direction](reports/redesign-art-direction.md), [rendering decision](reports/rendering-strategy.md) and [implementation ledger](reports/redesign-implementation-ledger.md). The local pre-redesign checkpoint is 3551c36.
+Drag the pizza or pasta left and right with a mouse or finger. You can also choose by name or use the arrow keys on a choice. Click a menu thumbnail to enlarge a dish, then close with Escape. Open the menu to filter, search, save dishes in memory and find other dishes that list an ingredient. On phones, tap the dish name to expand the index. Review the [baseline](reports/redesign-audit.md), [art direction](reports/redesign-art-direction.md), [rendering decision](reports/rendering-strategy.md) and [implementation ledger](reports/redesign-implementation-ledger.md). The local pre-redesign checkpoint is 3551c36.
 
 ## Local review
 
@@ -34,7 +34,7 @@ npm run build
 npm run e2e
 ```
 
-Playwright starts the preview if needed. With `npm run preview` running in another terminal, use `npm run capture` to recreate 88 PNGs and `npm run perf` for six cold Chromium runs. The latter uses DevTools throttling and writes `reports/performance.json`. No external destination is opened by the tests.
+Playwright starts the preview if needed. With `npm run preview` running in another terminal, use `npm run capture` to recreate 116 PNGs and `npm run perf` for six cold Chromium runs. The latter uses DevTools throttling and writes `reports/performance.json`. Use `node scripts/touch.js` for Chromium touch input and scroll checks. No external destination is opened by the tests.
 
 - [QA results](reports/qa-results.md) and [implementation status](reports/implementation-status.md)
 - [Requirement ledger](brief/development/requirement-ledger.md) links to the original development pack ledger.
@@ -46,7 +46,7 @@ Playwright starts the preview if needed. With `npm run preview` running in anoth
 - `src/data/localRepository.js` joins the supplied JSON by stable ID. `scripts/snapshot.js` selects guest-facing contact fields at build time. `src/data/extra.js` adds supporting labels. Keep source records intact until verified replacements are supplied.
 - `scripts/validate.js` checks the pack, localized text, source IDs, snapshot constraints, manifest files and copied assets before Vite builds.
 - `src/sections/` holds the page sections. `src/hooks/` contains the selection reducer, motion lifecycle and active section handling. CSS lives in `src/styles/`.
-- GSAP loads for the first animated request. All product art is local. The table surfaces, 128px previews and illustrated oven are in src/assets/table. See [asset notes](reports/asset-production.md). The paper grain and oven icon are original vectors.
+- GSAP loads for the first animated request. All product art is local. The table surfaces, 128px previews and illustrated oven are in src/assets/table. The 11 additional illustrations are in src/assets/dishes. Russian translations in src/data/russian.js follow the original ingredient order. A Cyrillic Manrope subset accompanies the Latin fonts. See [asset notes](reports/asset-production.md). The paper grain and oven icon are original vectors.
 - Local WOFF2 subsets come from the Google Fonts repositories for [Fraunces](https://github.com/google/fonts/tree/main/ofl/fraunces) and [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope). SIL OFL files accompany the fonts in `public/fonts/`. Fraunces uses optical size 72, softness 20, WONK 0, upright weights 400–700 and italic 400. Manrope covers 400–800. Latin, Latin Extended-A, combining marks, punctuation and euro coverage were subset with FontTools and Brotli. Latvian upper and lower case characters were checked in each output.
 
 ## Release boundary

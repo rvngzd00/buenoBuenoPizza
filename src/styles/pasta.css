@@ -1,0 +1,201 @@
+.pasta {
+  background: #35452f url(../assets/icons/paper.svg);
+  color: var(--cream);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.pasta-layout {
+  display: grid;
+  grid-template-columns: 48% 47%;
+  grid-template-areas: 'plate title' 'plate info' 'plate choices' 'plate notice';
+  column-gap: 5%;
+  max-width: 1370px;
+  padding-block: clamp(50px, 5.3vw, 86px);
+  align-content: center;
+}
+#pasta-title {
+  grid-area: title;
+  font-size: clamp(4.5rem, 7.8vw, 8.5rem);
+  letter-spacing: -0.06em;
+  color: #ffdf9a;
+  align-self: end;
+  line-height: 1;
+}
+.pasta-plate {
+  position: relative;
+  align-self: center;
+  grid-area: plate;
+  text-align: center;
+}
+.pasta-plate:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 47%;
+  height: 250%;
+  left: 15%;
+  top: -70%;
+  transform: rotate(-16deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #f8ebbb19 0 2px,
+    transparent 2px 6px,
+    #f8ebbb19 6px 7px,
+    transparent 7px 22px
+  );
+  border-inline: 3px double #f8ebbb4a;
+}
+.pasta-plate .scene {
+  width: min(100%, 606px);
+  margin: auto;
+}
+.pasta-plate .depth {
+  inset: 0;
+}
+.pasta-plate .contact {
+  inset: 6%;
+  box-shadow:
+    2px 5px 8px #170e077d,
+    10px 24px 30px #130b068c;
+}
+.pasta-plate .food img {
+  filter: drop-shadow(3px 6px 3px #20150f80);
+}
+.gesture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 0.81rem;
+  font-weight: 650;
+}
+.pasta-info {
+  grid-area: info;
+  margin: clamp(12px, 1.8vw, 24px) 0;
+}
+.pasta-info h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font: 500 clamp(1.9rem, 3.2vw, 3.4rem) / 1.07 var(--display);
+  letter-spacing: -0.045em;
+}
+.pasta-info h3 span:last-child {
+  white-space: nowrap;
+  font-size: 0.75em;
+  color: #ffdf9a;
+}
+.pasta-info p {
+  margin-top: 12px;
+  max-width: 51ch;
+  min-height: 3.1em;
+  font-size: clamp(0.94rem, 1.2vw, 1.12rem);
+}
+.pasta-picker {
+  grid-area: choices;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 6%;
+  align-self: start;
+}
+.pasta-picker button {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 18px);
+  font: 450 clamp(1.1rem, 1.5vw, 1.5rem) / 1.16 var(--display);
+  text-align: left;
+  min-height: 56px;
+  padding: 10px 0;
+  border-top: 1px solid #fff4d053;
+  letter-spacing: -0.025em;
+}
+.pasta-picker button[aria-pressed='true'],
+.pasta-picker button:hover {
+  color: #ffdf9a;
+}
+.pasta-picker button:focus-visible {
+  outline-color: var(--cream);
+}
+.pasta-picker button img {
+  width: clamp(42px, 4vw, 59px);
+  height: auto;
+  flex: none;
+  transition: transform var(--quick) var(--ease);
+  filter: drop-shadow(1px 3px 3px #11070073);
+}
+.pasta-picker button:hover img {
+  transform: rotate(-7deg) scale(1.05);
+}
+.pasta-picker button svg {
+  flex: none;
+  margin-left: auto;
+}
+.pasta-note {
+  grid-area: notice;
+  font-size: 0.75rem;
+  color: #efe2c7;
+  margin-top: 22px;
+}
+@media (max-width: 899.98px) {
+  .pasta-layout {
+    grid-template-columns: 43% 52%;
+  }
+  .pasta-info p {
+    min-height: 4.7em;
+  }
+  .pasta-picker button {
+    font-size: 1.04rem;
+    gap: 7px;
+  }
+}
+@media (max-width: 749.98px) {
+  .pasta-layout {
+    grid-template-columns: 100%;
+    grid-template-areas: 'title' 'plate' 'info' 'choices' 'notice';
+    padding-block: 38px;
+    max-width: 475px;
+  }
+  #pasta-title {
+    text-align: center;
+    font-size: clamp(3.6rem, 16vw, 5.2rem);
+  }
+  .pasta-plate {
+    width: min(90%, 350px);
+    margin: 10px auto 0;
+  }
+  .pasta-plate:before {
+    height: 220%;
+    top: -85%;
+    mask-image: linear-gradient(black 80%, transparent);
+  }
+  .pasta-info {
+    margin: 20px 0 8px;
+  }
+  .pasta-info h3 {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+  }
+  .pasta-info p {
+    font-size: 0.875rem;
+    min-height: 4.7em;
+    margin-top: 8px;
+  }
+  .pasta-picker {
+    column-gap: 4%;
+  }
+  .pasta-picker button {
+    font-size: clamp(0.9rem, 4vw, 1.13rem);
+    padding: 7px 0;
+  }
+  .pasta-picker button img {
+    width: clamp(33px, 10vw, 50px);
+  }
+  .pasta-picker button svg {
+    width: 15px;
+  }
+  .pasta-note {
+    margin-top: 17px;
+  }
+}

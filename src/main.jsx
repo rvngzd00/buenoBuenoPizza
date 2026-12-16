@@ -4,6 +4,7 @@ import App from './app/App'
 import './styles/base.css'
 import './styles/header.css'
 import './styles/hero.css'
+import './styles/pasta.css'
 import './styles/menu.css'
 import './styles/sections.css'
 

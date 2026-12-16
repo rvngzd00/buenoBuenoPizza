@@ -56,7 +56,7 @@ export function Header() {
           </a>
           <div className="actions">
             <div className="languages" role="group" aria-label={t.nav.language}>
-              {['lv', 'en'].map((lang) => (
+              {['lv', 'en', 'ru'].map((lang) => (
                 <button
                   key={lang}
                   lang={lang}
@@ -83,14 +83,14 @@ export function Header() {
             </button>
           </div>
           <nav id="sections" ref={panel} data-open={open} aria-label={t.ui.nav}>
-            {['menu', 'story', 'visit'].map((id) => (
+            {['menu', 'pasta', 'story', 'visit'].map((id) => (
               <a
                 key={id}
                 href={'#' + id}
                 aria-current={active === id ? 'location' : undefined}
                 onClick={() => setOpen(false)}
               >
-                {t.nav[id]}
+                {id === 'pasta' ? t.menu.pasta : t.nav[id]}
               </a>
             ))}
             <a className="mobile-call" href={'tel:' + contact.phone} onClick={() => setOpen(false)}>

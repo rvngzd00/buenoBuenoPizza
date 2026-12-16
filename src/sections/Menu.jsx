@@ -1,6 +1,8 @@
+import { useImageGroup } from '../hooks/useImageGroup'
 import { useState, useSyncExternalStore } from 'react'
 import { useLocale } from '../app/LocaleProvider'
-import { categories, features } from '../data/localRepository'
+import { DishPhoto } from '../components/DishPhoto'
+import { categories } from '../data/localRepository'
 import { price } from '../data/format'
 import { Icon } from '../components/Icon'
 
@@ -9,7 +11,7 @@ const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/g
 const includesIngredient = (dish, value) =>
   dish.ingredients.en.some((name) => normalize(name) === normalize(value))
 const matches = (item, query) =>
-  [item.name, ...item.ingredients.en, ...item.ingredients.lv].some((s) =>
+  [item.name, ...item.ingredients.en, ...item.ingredients.lv, ...item.ingredients.ru].some((s) =>
     normalize(s).includes(normalize(query)),
   )
 
@@ -21,20 +23,18 @@ function subscribe(callback) {
 
 function IngredientIndex({ item, select, current }) {
   const { locale, t } = useLocale()
-  const photo = features.find((f) => f.id === item.id)
   return (
     <div className="index">
       <div className="index-title">
-        {photo && (
-          <img
-            src={photo.preview}
-            alt=""
-            width="90"
-            height="90"
-            loading="lazy"
-            onError={(e) => (e.currentTarget.hidden = true)}
-          />
-        )}
+        <img
+          key={item.id}
+          src={item.preview}
+          alt=""
+          width="90"
+          height="90"
+          loading="lazy"
+          onError={(e) => (e.currentTarget.hidden = true)}
+        />
         <div>
           <p className="label">{t.ui.explore}</p>
           <h3>{item.name}</h3>
@@ -55,13 +55,14 @@ function IngredientIndex({ item, select, current }) {
           )
         })}
       </div>
-      {photo && <small>{t.ui.concept}</small>}
+      <small>{t.ui.concept}</small>
     </div>
   )
 }
 
 export function Menu({ featured }) {
   const { locale, t } = useLocale()
+  const [section, ready] = useImageGroup('380px')
   const sidebar = useSyncExternalStore(subscribe, () => wide.matches)
   const [filter, setFilter] = useState('all')
   const [saved, setSaved] = useState([])
@@ -106,7 +107,7 @@ export function Menu({ featured }) {
     <IngredientIndex item={active} select={selectIngredient} current={ingredient} />
   )
   return (
-    <section id="menu" className="menu" aria-labelledby="menu-title" tabIndex="-1">
+    <section ref={section} id="menu" className="menu" aria-labelledby="menu-title" tabIndex="-1">
       <div className="wrap section">
         <div className="menu-head">
           <h2 id="menu-title">{t.nav.menu}</h2>
@@ -126,7 +127,7 @@ export function Menu({ featured }) {
           </div>
         </div>
         <p className="menu-note">
-          {t.menu.notice} {t.menu.allergens}
+          {t.menu.notice} {t.menu.allergens} {t.ui.illustrations}
         </p>
         <div className="folio" data-sidebar={sidebar}>
           <div className="tools">
@@ -174,6 +175,11 @@ export function Menu({ featured }) {
                     return (
                       <li key={item.id} data-id={item.id} data-active={active?.id === item.id}>
                         <div className="row">
+                          {ready ? (
+                            <DishPhoto item={item} />
+                          ) : (
+                            <span aria-hidden="true" className="thumbnail" />
+                          )}
                           <div className="recipe">
                             <h4 className="dish">
                               <button

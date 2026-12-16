@@ -24,3 +24,11 @@
 4. Captured 88 new browser screenshots and reviewed the matrix and state sheets. Verified keyboard access from each desktop dish to its ingredient index. Next work depends on the owner-approved materials and release gates.
 
 Commands executed from the project root included git init, git add -A, a local checkpoint commit, npm run dev, npm run lint, npm test, npm run build, npm run preview, npm run e2e -- --reporter=list, npm run capture and npm run perf. Node modules and Playwright engines were already installed.
+
+## Follow-up · 16 December 2026 · after 691b1a6
+
+**PASS for private review.** Retained the four-pizza hero and added a seven-pasta table immediately below. Both accept horizontal mouse and touch gestures while preserving vertical scrolling. All 15 menu entries now have previews and a keyboard-accessible detail dialog. Russian joins Latvian and English. Original names and source records are unchanged.
+
+Reviewed [pasta layouts](overview/pasta.jpg), [Russian screens](overview/ru.jpg) and [dish images](overview/dish-index.jpg). Corrected Russian headline wrapping and the 320px ingredient layout. Deferred offscreen food images and measured the final build. See [QA](qa-results.md) and [touch gestures](touch.log).
+
+Ran npm run lint, npm test (14 passed), npm run build, npm run e2e -- --reporter=list (57 passed in three engines), node scripts/touch.js, npm run capture (116 screenshots) and npm run perf (six cold loads). Verified both loopback servers returned HTTP 200 with noindex headers. Physical devices and native-language review are pending. The 11 new matching illustrations are AI concepts. Product photography, brand rights and [other launch approvals](implementation-status.md) remain outstanding.

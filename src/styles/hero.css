@@ -86,7 +86,9 @@ h1 svg {
   aspect-ratio: 1;
   touch-action: pan-y pinch-zoom;
   user-select: none;
-  pointer-events: auto;
+  cursor: grab;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .scene img {
   pointer-events: none;
@@ -165,10 +167,16 @@ h1 svg {
     600 0.85rem Manrope,
     sans-serif;
 }
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+.scene[data-dragging] {
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-dragging] :is(.depth, .contact) {
+    transition: none;
+  }
   .depth,
   .contact {
-    transition: translate var(--change) var(--ease);
+    transition: translate var(--quick) var(--ease);
   }
   .depth {
     translate: var(--dx, 0px) var(--dy, 0px);
@@ -527,5 +535,29 @@ h1 svg {
   }
   .pick {
     font-size: 1.3rem;
+  }
+}
+@media (min-width: 900px) {
+  :lang(ru) h1 {
+    font-size: min(4.34vw, 76px);
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+  :lang(ru) .pick {
+    font-size: min(1.86vw, 2rem);
+  }
+}
+@media (max-width: 899px) {
+  :lang(ru) h1 {
+    font-size: min(8.1vw, 48px);
+    letter-spacing: -0.04em;
+  }
+  :lang(ru) .details .ingredients {
+    font-size: 0.8rem;
+  }
+}
+@media (min-width: 720px) and (max-width: 899px) and (max-height: 520px) {
+  :lang(ru) h1 {
+    font-size: 4vw;
   }
 }

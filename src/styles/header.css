@@ -56,15 +56,17 @@ nav a {
   position: relative;
   gap: 4px;
 }
-.languages::before {
+.languages button + button::before {
   content: '';
   position: absolute;
-  left: 50%;
+  top: calc(50% - 6px);
+  left: -2px;
   height: 13px;
   border-left: 1px solid var(--rule);
   transform: rotate(18deg);
 }
 .languages button {
+  position: relative;
   font-size: 0.76rem;
   letter-spacing: 0.06em;
   min-width: 44px;
@@ -182,7 +184,52 @@ nav a[aria-current] {
     display: flex;
   }
   nav {
-    gap: clamp(22px, 2.7vw, 46px);
+    gap: clamp(15px, 2.1vw, 38px);
     margin-left: 1%;
+  }
+}
+
+@media (max-width: 459px) {
+  .languages {
+    gap: 0;
+  }
+  .languages button {
+    min-width: 36px;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .wordmark {
+    font-size: clamp(0.96rem, 4.7vw, 1.22rem);
+    white-space: nowrap;
+    gap: 4px;
+  }
+}
+@media (max-width: 389px) {
+  .toggle {
+    font-size: 0;
+    gap: 0;
+    min-width: 42px;
+  }
+  .toggle i,
+  .toggle i:after {
+    width: 21px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1050px) {
+  .actions {
+    gap: 8px;
+  }
+  .languages {
+    gap: 0;
+  }
+  .languages button {
+    min-width: 37px;
+  }
+  .bar {
+    width: 95%;
+  }
+  nav a {
+    font-size: 0.85rem;
   }
 }

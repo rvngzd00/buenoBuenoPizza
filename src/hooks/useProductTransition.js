@@ -3,20 +3,29 @@ import { flushSync } from 'react-dom'
 import { features } from '../data/localRepository'
 import { initialSelection, selection } from './selection'
 
-const ids = features.map((item) => item.id)
-
-export function useProductTransition() {
-  const [state, dispatch] = useReducer(selection, ids, initialSelection)
+export function useProductTransition(dishes = features) {
+  const [state, dispatch] = useReducer(selection, dishes, (list) =>
+    initialSelection(list.map((item) => item.id)),
+  )
   const { current, target, request, failed } = state
   const layer = useRef(null)
   const pending = useRef(null)
   const shadow = useRef(null)
   const animation = useRef(null)
   useLayoutEffect(() => () => animation.current?.finish(), [])
-  const step = (direction) => dispatch({ type: 'step', direction })
+  const directionRef = useRef(1)
+  const step = (direction) => {
+    directionRef.current = direction
+    dispatch({ type: 'step', direction })
+  }
+  const select = (id) => {
+    directionRef.current = state.ids.indexOf(id) < state.ids.indexOf(current) ? -1 : 1
+    dispatch({ type: 'select', id })
+  }
 
   // Only a new intent starts an exchange. A midpoint commit must not cancel its entrance.
   useLayoutEffect(() => {
+    const direction = directionRef.current
     const image = pending.current
     if (!image) return
     const media = matchMedia('(prefers-reduced-motion: reduce)')
@@ -68,7 +77,7 @@ export function useProductTransition() {
       const mobile = matchMedia('(max-width: 899px)').matches
       const lift = mobile ? 0.16 : 0.22
       const settle = mobile ? 0.32 : 0.42
-      const distance = mobile ? 4 : 6
+      const distance = (mobile ? 4 : 6) * direction
       // These two wrappers own no other inline styles. Clear GSAP's cached
       // transform too, including the midpoint set on a reversed timeline.
       const layers = [layer.current, shadow.current]
@@ -138,9 +147,9 @@ export function useProductTransition() {
   }, [request])
 
   return {
-    item: features.find((item) => item.id === current),
-    next: target === current ? null : features.find((item) => item.id === target),
-    select: (id) => dispatch({ type: 'select', id }),
+    item: dishes.find((item) => item.id === current),
+    next: target === current ? null : dishes.find((item) => item.id === target),
+    select,
     failed,
     layer,
     pending,

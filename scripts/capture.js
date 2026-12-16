@@ -26,9 +26,22 @@ for (const engine of [chromium, webkit]) {
     }
     const jump = (id) => p.locator('#' + id).evaluate((el) => el.scrollIntoView())
     await p.goto('http://127.0.0.1:4173/')
-    await p.locator('.food img').evaluate((img) => img.decode())
+    await p.locator('#home .food img').evaluate((img) => img.decode())
     await save('lv-hero')
     // Bring lazy artwork into view first, then restore the top for full captures.
+    await jump('pasta')
+    await p.locator('#pasta .food img').evaluate((img) => img.decode())
+    await save('lv-pasta-table')
+    await jump('menu')
+    await p.locator('.thumbnail img').first().waitFor()
+    await p.locator('.thumbnail img').evaluateAll((nodes) =>
+      Promise.all(
+        nodes.map((img) => {
+          img.loading = 'eager'
+          return img.decode()
+        }),
+      ),
+    )
     await jump('story')
     await p.locator('.story img').evaluate((img) => img.decode())
     await jump('home')
@@ -42,6 +55,22 @@ for (const engine of [chromium, webkit]) {
         await save('lv-nav')
         await p.keyboard.press('Escape')
       }
+      await p.locator('button[lang=ru]').click()
+      await save('ru-hero')
+      await jump('pasta')
+      await p.locator('[data-choice="funghi-pasta"]').click()
+      await p.locator('[data-pasta="funghi-pasta"]').waitFor()
+      await p.waitForFunction(
+        () => getComputedStyle(document.querySelector('#pasta .food')).opacity === '1',
+      )
+      await save('ru-pasta')
+      await jump('menu')
+      await save('ru-menu')
+      await p.locator('.thumbnail').nth(1).click()
+      await p.locator('dialog[open] img').evaluate((img) => img.decode())
+      await save('ru-photo')
+      await p.keyboard.press('Escape')
+      await jump('home')
       await p.locator('button[lang=en]').first().click()
       await save('en-hero')
       await save('en-full', true)

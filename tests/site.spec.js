@@ -47,7 +47,7 @@ async function synced(page, index, locale = 'lv', image = true) {
   await expect(details.locator('p')).toHaveText(item.ingredients[locale].join(', '))
   await expect(page.locator('.controls [aria-pressed=true]')).toHaveText(item.name)
   if (image) {
-    const img = page.locator('.food img:not(.pending)')
+    const img = page.locator('#home .food img:not(.pending)')
     await expect(img).toHaveAttribute('src', new RegExp(id + '-concept'))
     await expect(img).toHaveAttribute('alt', new RegExp(item.name))
     await expect(img).toHaveJSProperty('naturalWidth', 600)
@@ -103,7 +103,7 @@ test('motion, atomic commits, keyboard and wrap', async ({ page }) => {
   await page.keyboard.press('Enter')
   await synced(page, 3)
   await expect(page.locator(prev)).toBeFocused()
-  await expect(page.locator('.food')).toHaveCSS('opacity', '1')
+  await expect(page.locator('#home .food')).toHaveCSS('opacity', '1')
   const changes = await page.evaluate(() => window.changes)
   expect(changes).toHaveLength(1)
   expect(changes[0].slice(0, 2)).toEqual(['caro-adriano', 'Caro Adriano'])
@@ -126,8 +126,8 @@ test('rapid input before and after the midpoint', async ({ page }) => {
       document.querySelectorAll('.controls button')[dir].click()
   })
   await synced(page, 2)
-  await expect(page.locator('.food')).toHaveCSS('opacity', '1')
-  await expect(page.locator('.food img')).toHaveCount(1)
+  await expect(page.locator('#home .food')).toHaveCSS('opacity', '1')
+  await expect(page.locator('#home .food img')).toHaveCount(1)
 })
 test('slow decode cannot overwrite a later choice', async ({ page }) => {
   await page.addInitScript(() => {
@@ -144,7 +144,7 @@ test('slow decode cannot overwrite a later choice', async ({ page }) => {
   await page.locator('.controls button').nth(2).click()
   await synced(page, 2)
   await page.evaluate(() => window.finishDecode())
-  await expect(page.locator('.food')).toHaveCSS('opacity', '1')
+  await expect(page.locator('#home .food')).toHaveCSS('opacity', '1')
   await synced(page, 2)
 })
 test('injected image loss preserves text and recovers', async ({ page }) => {
@@ -152,7 +152,7 @@ test('injected image loss preserves text and recovers', async ({ page }) => {
   await start(page)
   await page.locator(next).click()
   await synced(page, 1, 'lv', false)
-  await expect(page.locator('.food')).toContainText('Attēls nav pieejams')
+  await expect(page.locator('#home .food')).toContainText('Attēls nav pieejams')
   await expect(page.locator('#disclosure')).toBeVisible()
   await page.locator('.controls button').nth(2).click()
   await synced(page, 2)
@@ -162,7 +162,7 @@ test('reduced motion is instant and preserves filter, language and section', asy
   await start(page)
   await page.locator(next).click()
   await synced(page, 1)
-  expect(await page.locator('.food').getAttribute('style')).toBeNull()
+  expect(await page.locator('#home .food').getAttribute('style')).toBeNull()
   await page.locator('.intro .primary').click()
   await expect(page.locator('.category li')).toHaveCount(15)
   await page.locator('.filters button').nth(2).click()
@@ -195,15 +195,17 @@ test.describe('touch device', () => {
     await page.locator('.toggle').click()
     await page.mouse.click(100, 510)
     await expect(page.locator('nav')).toBeHidden()
-    const touch = async (name, x, y) =>
-      page.dispatchEvent('.scene', name, {
-        touches: [{ identifier: 1, clientX: x, clientY: y }],
-        changedTouches: [{ identifier: 1, clientX: x, clientY: y }],
-      })
-    await touch('touchstart', 280, 500)
-    await touch('touchend', 200, 690)
-    await touch('touchstart', 280, 500)
-    await touch('touchend', 130, 510)
+    const stage = await page.locator('#home .scene').boundingBox()
+    const drag = async (dx, dy) => {
+      const x = stage.x + stage.width / 2,
+        y = stage.y + stage.height / 2
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x + dx, y + dy, { steps: 5 })
+      await page.mouse.up()
+    }
+    await drag(30, 120)
+    await drag(-130, 10)
     await synced(page, 1)
     await page.locator('.toggle').click()
     await page.locator('nav a').first().click()
@@ -229,11 +231,11 @@ test('responsive matrix and active links', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     )
-    const scene = await page.locator('.scene').boundingBox()
-    const img = await page.locator('.food img').boundingBox()
+    const scene = await page.locator('#home .scene').boundingBox()
+    const img = await page.locator('#home .food img').boundingBox()
     expect(img.x).toBeGreaterThan(scene.x + 0.07 * scene.width)
     expect(img.x + img.width).toBeLessThan(scene.x + 0.93 * scene.width)
-    for (const id of ['menu', 'story', 'visit']) {
+    for (const id of ['menu', 'pasta', 'story', 'visit']) {
       if (width < 900) await page.locator('.toggle').click()
       const link = page.locator('nav a[href="#' + id + '"]')
       await link.click()
@@ -252,12 +254,12 @@ for (const width of [390, 1440])
     test.info().annotations.push({ type: 'axe', description: browserName })
     await page.setViewportSize({ width, height: 900 })
     await start(page)
-    for (const locale of ['lv', 'en']) {
+    for (const locale of ['lv', 'ru', 'en']) {
       await page.locator(lang(locale)).click()
       if (locale === 'en') {
         await page.locator(next).click()
         await synced(page, 1, 'en')
-        await expect(page.locator('.food')).toHaveCSS('opacity', '1')
+        await expect(page.locator('#home .food')).toHaveCSS('opacity', '1')
         if (width === 390) await page.locator('.toggle').click()
       }
       const result = await new AxeBuilder({ page })
@@ -271,10 +273,10 @@ test('initial injected hero failure and no motion module fallback', async ({ pag
   await page.route('**/gsap-*.js', (r) => r.abort())
   await start(page)
   await synced(page, 0, 'lv', false)
-  await expect(page.locator('.food')).toContainText('Attēls nav pieejams')
+  await expect(page.locator('#home .food')).toContainText('Attēls nav pieejams')
   await page.locator(next).click()
   await synced(page, 1)
-  await expect(page.locator('.food')).toHaveCSS('opacity', '1')
+  await expect(page.locator('#home .food')).toHaveCSS('opacity', '1')
 })
 test('keyboard skip and static fallback', async ({ page, browser }) => {
   await start(page)
@@ -289,7 +291,7 @@ test('keyboard skip and static fallback', async ({ page, browser }) => {
 })
 test('direct choices, contact response, stationary plate and resizing', async ({ page }) => {
   await start(page)
-  const scene = page.locator('.scene')
+  const scene = page.locator('#home .scene')
   const plate = page.locator('.plate')
   const rect = await plate.boundingBox()
   await scene.hover({ position: { x: 140, y: 180 } })
@@ -298,13 +300,13 @@ test('direct choices, contact response, stationary plate and resizing', async ({
   for (const index of [1, 3, 2, 0]) {
     await page.locator('.controls button').nth(index).click()
     await expect
-      .poll(() => page.locator('.contact').evaluate((el) => +getComputedStyle(el).opacity))
+      .poll(() => page.locator('#home .contact').evaluate((el) => +getComputedStyle(el).opacity))
       .toBeLessThan(1)
     await synced(page, index)
-    await expect(page.locator('.food')).toHaveCSS('opacity', '1')
+    await expect(page.locator('#home .food')).toHaveCSS('opacity', '1')
     expect(await plate.boundingBox()).toEqual(rect)
-    const img = await page.locator('.food img').boundingBox()
-    await expect(page.locator('.food')).toHaveCSS('transform', 'none')
+    const img = await page.locator('#home .food img').boundingBox()
+    await expect(page.locator('#home .food')).toHaveCSS('transform', 'none')
     expect(Math.abs(img.x + img.width / 2 - rect.x - rect.width / 2)).toBeLessThan(1)
     expect(img.width / rect.width).toBeCloseTo(0.84 / 0.886, 2)
   }
@@ -312,7 +314,7 @@ test('direct choices, contact response, stationary plate and resizing', async ({
   await page.setViewportSize({ width: 430, height: 932 })
   await synced(page, 1)
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(page.locator('.depth')).toHaveCSS('translate', 'none')
+  await expect(page.locator('#home .depth')).toHaveCSS('translate', 'none')
 })
 
 test('ingredient matching, bilingual search, save and story', async ({ page }) => {
@@ -385,9 +387,9 @@ test('reverses an interrupted departure without a stale commit', async ({ page }
     document.querySelectorAll('.controls button')[2].click()
   })
   await synced(page, 2)
-  await expect(page.locator('.food')).toHaveCSS('opacity', '1')
-  await expect(page.locator('.contact')).toHaveCSS('opacity', '1')
-  await expect(page.locator('.food img')).toHaveCount(1)
+  await expect(page.locator('#home .food')).toHaveCSS('opacity', '1')
+  await expect(page.locator('#home .contact')).toHaveCSS('opacity', '1')
+  await expect(page.locator('#home .food img')).toHaveCount(1)
 })
 test('phone and desktop ingredient paths, localization and tablet focus', async ({ page }) => {
   await start(page)
@@ -412,4 +414,80 @@ test('phone and desktop ingredient paths, localization and tablet focus', async 
     await page.locator('.filters button').first().click()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
   }
+})
+
+test('mouse drags left and right on both tables, including outside release', async ({ page }) => {
+  await start(page)
+  for (const [section, attribute, initial, nextId, previous] of [
+    ['home', 'product', 'buono-buono', 'prosciutto', 'caro-adriano'],
+    ['pasta', 'pasta', 'carbonara', 'alfredo', 'pancheta-e-pera'],
+  ]) {
+    const area = page.locator('#' + section)
+    await area.evaluate((el) => el.scrollIntoView())
+    const scene = area.locator('.scene')
+    const box = await scene.boundingBox()
+    const drag = async (dx) => {
+      const x = box.x + box.width / 2,
+        y = box.y + box.height / 2
+      await page.mouse.move(x, y)
+      await page.mouse.down()
+      await page.mouse.move(x + dx, y, { steps: 5 })
+      await expect(scene).toHaveAttribute('data-dragging', 'true')
+      await page.mouse.up()
+      await expect(scene).not.toHaveAttribute('data-dragging')
+    }
+    for (const [dx, id] of [
+      [15, initial],
+      [-box.width * 0.57, nextId],
+      [150, initial],
+      [150, previous],
+    ]) {
+      await drag(dx)
+      await expect(area.locator('[data-' + attribute + ']')).toHaveAttribute(
+        'data-' + attribute,
+        id,
+      )
+      await expect(area.locator('.food')).toHaveCSS('opacity', '1')
+      await expect(area.locator('.food img')).toHaveAttribute('src', new RegExp(id))
+    }
+  }
+})
+
+test('translated pasta, menu photos and accessible image dialog', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await start(page)
+  await page.locator(lang('ru')).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru')
+  await expect(page.locator('#menu-title')).toHaveText('Меню')
+  await page.locator('nav [href="#pasta"]').click()
+  for (const dish of menu.items.filter((i) => i.category === 'pasta')) {
+    await page.locator('[data-choice="' + dish.id + '"]').click()
+    await expect(page.locator('[data-pasta]')).toHaveAttribute('data-pasta', dish.id)
+    await expect(page.locator('#pasta .food img')).toHaveAttribute('src', new RegExp(dish.id))
+    await expect(page.locator('.pasta-info h3 span').last()).toHaveText(price(dish, 'ru'))
+    await expect(page.locator('.pasta-info p')).toHaveText(/[а-я]/)
+  }
+  await page.locator('[data-choice="carbonara"]').focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('[data-pasta]')).toHaveAttribute('data-pasta', 'alfredo')
+  await page.locator('nav [href="#menu"]').click()
+  await expect(page.locator('.thumbnail img')).toHaveCount(15)
+  for (const dish of menu.items) {
+    const thumb = page.locator('[data-id="' + dish.id + '"] .thumbnail')
+    await thumb.focus()
+    await page.keyboard.press('Enter')
+    const modal = page.locator('dialog[open]')
+    await expect(modal.locator('.close-photo')).toBeFocused()
+    await expect(modal.locator('img')).toHaveAttribute('src', new RegExp(dish.id))
+    await expect(modal.locator('img')).toHaveJSProperty('naturalWidth', 600)
+    await expect(modal.locator('.ingredients')).toHaveText(/[а-я]/)
+    await expect(thumb.locator('img')).toHaveJSProperty('naturalWidth', 128)
+    await page.keyboard.press('Escape')
+    await expect(thumb).toBeFocused()
+  }
+  await page.getByRole('searchbox').fill('фисташки')
+  await expect(page.locator('.category li')).toHaveCount(1)
+  await page.locator(lang('lv')).click()
+  await expect(page.locator('[data-pasta]')).toHaveAttribute('data-pasta', 'alfredo')
+  await expect(page.locator('.category li')).toHaveCount(1)
 })

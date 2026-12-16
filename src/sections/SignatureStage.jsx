@@ -1,19 +1,20 @@
-import { useRef } from 'react'
+import { useDishDrag } from '../hooks/useDishDrag'
 import { useLocale } from '../app/LocaleProvider'
 import { features } from '../data/localRepository'
+
+export function navigate(e) {
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return
+  e.preventDefault()
+  const buttons = [...e.currentTarget.querySelectorAll('button')]
+  const step = ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1
+  const target = buttons[(buttons.indexOf(e.target) + step + buttons.length) % buttons.length]
+  target.focus()
+  target.click()
+}
 
 export function Choices({ exchange }) {
   const { t } = useLocale()
   const { item, select, next } = exchange
-  function navigate(e) {
-    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return
-    e.preventDefault()
-    const buttons = [...e.currentTarget.querySelectorAll('button')]
-    const step = ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1
-    const target = buttons[(buttons.indexOf(e.target) + step + buttons.length) % buttons.length]
-    target.focus()
-    target.click()
-  }
   return (
     <div className="choices" role="group" aria-label={t.ui.pick} onKeyDown={navigate}>
       <span className="label table-name">{t.ui.table}</span>
@@ -53,48 +54,19 @@ export function Choices({ exchange }) {
   )
 }
 
-export function SignatureStage({ exchange }) {
+export function SignatureStage({ exchange, pasta = false }) {
   const { t } = useLocale()
   const { item, next, failed, layer, pending, shadow, step, onError } = exchange
-  const start = useRef(null)
-  function swipe(e) {
-    const from = start.current
-    start.current = null
-    if (!from || e.changedTouches.length !== 1) return
-    const dx = e.changedTouches[0].clientX - from.clientX
-    const dy = e.changedTouches[0].clientY - from.clientY
-    if (Math.abs(dx) > Math.max(48, Math.abs(dy))) step(dx < 0 ? 1 : -1)
-  }
-  function depth(e) {
-    if (
-      e.pointerType !== 'mouse' ||
-      !matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches
-    )
-      return
-    const scene = e.currentTarget
-    const rect = scene.getBoundingClientRect()
-    scene.style.setProperty('--dx', ((e.clientX - rect.x) / rect.width - 0.5) * 8 + 'px')
-    scene.style.setProperty('--dy', ((e.clientY - rect.y) / rect.height - 0.5) * 8 + 'px')
-  }
+  const drag = useDishDrag(step)
+  const label = pasta ? t.ui.pickPasta : t.ui.table
   return (
     <figure
       className="scene"
-      aria-label={t.ui.table}
-      aria-describedby="disclosure"
-      onPointerMove={depth}
-      onPointerLeave={(e) => {
-        e.currentTarget.style.removeProperty('--dx')
-        e.currentTarget.style.removeProperty('--dy')
-      }}
-      onTouchStart={(e) => {
-        start.current = e.touches.length === 1 ? e.touches[0] : null
-      }}
-      onTouchCancel={() => {
-        start.current = null
-      }}
-      onTouchEnd={swipe}
+      aria-label={label + ' · ' + t.ui.drag}
+      aria-describedby={pasta ? 'pasta-note' : 'disclosure'}
+      {...drag}
     >
-      <div className="plate" />
+      {!pasta && <div className="plate" />}
       <div className="contact" ref={shadow} hidden={failed} />
       <div className="depth">
         <div className="food" ref={layer}>
@@ -107,8 +79,12 @@ export function SignatureStage({ exchange }) {
             <img
               key={item.id}
               {...item.image}
-              fetchPriority="high"
-              alt={t.ui.photo + ' · ' + item.name + ' · ' + t.ui.concept}
+              fetchPriority={pasta ? 'low' : 'high'}
+              loading={pasta ? 'lazy' : 'eager'}
+              draggable={false}
+              alt={
+                (pasta ? t.ui.pastaPhoto : t.ui.photo) + ' · ' + item.name + ' · ' + t.ui.concept
+              }
               onError={onError}
             />
           )}

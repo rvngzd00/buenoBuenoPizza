@@ -56,3 +56,10 @@ test('direct intent supersedes a pending step, unknown choices are ignored', () 
     'caro-adriano',
   )
 })
+test('Russian locale and every translated ingredient list match the source shape', async () => {
+  const { ru, ruIngredients } = await import('../src/data/russian.js')
+  const { extra } = await import('../src/data/extra.js')
+  parity(snapshot.lv, ru)
+  parity(extra.lv, extra.ru)
+  for (const dish of snapshot.menu.items) parity(dish.ingredients.en, ruIngredients[dish.id])
+})

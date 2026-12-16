@@ -6,18 +6,23 @@ Private redesign. Local checkpoint 3551c36 captures the original workspace. New 
 |---|---|---|
 | R01 | PASS | npm run dev, npm run build, npm run preview and npm run lint. React, Vite, JS and CSS preserved. reports/build.log and reports/lint.log. |
 | R02 | PASS | Three-part tabletop and mobile composition. reports/redesign-art-direction.md and reports/overview/hero.jpg. |
-| R03 | PASS | 15 items and bilingual snapshot unchanged. npm test 13/13, reports/unit.log. |
+| R03 | PASS | 15 items and original bilingual snapshot unchanged. RU is a separate translation. npm test 14/14, reports/unit.log. |
 | R04 | PASS | Direct IDs, state, rapid intent and interrupted movement in useProductTransition, selection and tests/site.spec.js. |
 | R05 | PASS | Static ceramic surface, scoped GSAP and reduced motion. reports/rendering-strategy.md and screenshots of arrival and departure. |
-| R06 | PASS | LV default, EN switching and preserved selection. reports/e2e.log. |
+| R06 | PASS | LV default, EN and RU switching and preserved selection. reports/e2e.log. |
 | R07 | PASS | Phone, Maps, social destinations, address copy and hours uncertainty. Tuesday unresolved. |
-| R08 | PASS | npm run capture produced 88 final screenshots. npm run e2e -- --reporter=list passed 51/51 on Chromium, Firefox and WebKit. Physical devices NOT VERIFIED. |
-| R09 | PARTIAL | npm run perf produced six cold runs. Median LCP 468/1892 ms desktop/mobile. Field data NOT VERIFIED. |
-| R10 | PARTIAL | 12 axe scans, keyboard.log, focus.png and zoom.log. Formal AA and screen reader audit NOT VERIFIED. |
+| R08 | PASS | npm run capture produced 116 final screenshots. npm run e2e -- --reporter=list passed 57/57 on Chromium, Firefox and WebKit. Physical devices NOT VERIFIED. |
+| R09 | PARTIAL | npm run perf produced six cold runs. Median LCP 516/1956 ms desktop/mobile. Field data NOT VERIFIED. |
+| R10 | PARTIAL | 18 axe scans, keyboard.log, focus.png and zoom.log. Formal AA and screen reader audit NOT VERIFIED. |
 | R11 | PASS | Local 200 responses with noindex headers and robots metadata. Restricted hosting needed before remote review. |
 | R12 | PASS | Private boundary maintained. Release remains blocked pending owner and rights checks. |
 | R13 | PASS | README, implementation-status, QA, baseline audit, iteration log and screenshot sheets under reports. |
 | R14 | PASS | Updated assets/asset-manifest.csv and reports/asset-production.md. Concept-only imagery, no unsupported channels. |
+| R15 | PASS | Mouse drag and touch swipe on four pizzas and seven pastas. npm run e2e -- --reporter=list and node scripts/touch.js. See reports/touch.log and reports/overview/pasta.jpg. |
+| R16 | PASS | Local illustrations and accessible enlargement for all 15 dishes. See reports/overview/dish-index.jpg and reports/asset-production.md. |
+| R17 | PASS | Russian interface, search and ingredients. See reports/overview/ru.jpg. Native review still required before launch. |
+
+Follow-up from checkpoint 691b1a6. No verified source data changed. Production requires owner approval, confirmed prices and hours, rights and actual product photography. See reports/implementation-status.md.
 
 ## Historical baseline · 15 December 2026
 

@@ -1,4 +1,11 @@
 @font-face {
+  font-family: Manrope;
+  src: url('/fonts/Manrope-Cyrillic.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0400-04FF;
+}
+@font-face {
   font-family: Fraunces;
   src: url('/fonts/Fraunces.woff2') format('woff2');
   font-weight: 400 700;
