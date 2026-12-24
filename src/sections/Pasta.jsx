@@ -71,9 +71,7 @@ export function Pasta() {
             </button>
           ))}
         </div>
-        <p className="pasta-note" id="pasta-note">
-          {t.ui.conceptNote}
-        </p>
+
       </div>
     </section>
   )

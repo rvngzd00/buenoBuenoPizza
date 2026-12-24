@@ -10,7 +10,6 @@ export function Story() {
       <div className="wrap section pair">
         <figure>
           <img src={oven} alt="" width="1050" height="700" loading="lazy" />
-          <figcaption>{t.ui.print}</figcaption>
         </figure>
         <div>
           <h2 id="story-title">{t.story.heading}</h2>

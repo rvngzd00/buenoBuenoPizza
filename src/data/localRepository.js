@@ -1,7 +1,7 @@
-import menu from '../../Buono_Buono_Development_Pack/data/menu.json'
-import products from '../../Buono_Buono_Development_Pack/data/products.json'
-import lv from '../../Buono_Buono_Development_Pack/data/localization-lv.json'
-import en from '../../Buono_Buono_Development_Pack/data/localization-en.json'
+import menu from '../../content/menu.json'
+import products from '../../content/products.json'
+import lv from '../../content/localization-lv.json'
+import en from '../../content/localization-en.json'
 import { ru, ruIngredients } from './russian'
 import { extra } from './extra'
 

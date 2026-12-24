@@ -18,7 +18,6 @@
     "previous": "Previous pizza",
     "next": "Next pizza",
     "label": "Featured pizza",
-    "imageNote": "Illustrative concept imagery · not an official product photograph",
     "priceNotice": "Menu photo snapshot; confirm current prices."
   },
   "menu": {
@@ -42,7 +41,6 @@
     "booking": "Call to ask about a table"
   },
   "footer": {
-    "demo": "Independent private concept · not the official website",
     "social": "Instagram",
     "facebook": "Facebook"
   },

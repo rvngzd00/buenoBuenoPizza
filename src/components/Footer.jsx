@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer>
       <div className="wrap">
-        <p>{t.footer.demo}</p>
+        <strong className="site-signature">CRAFTED BY RVNGZD®</strong>
         <div>
           <a href={contact.instagram}>{t.footer.social}</a>
           <a href={contact.facebook}>{t.footer.facebook}</a>

@@ -1,8 +1,8 @@
-import restaurant from '../Buono_Buono_Development_Pack/data/restaurant.json' with { type: 'json' }
-import menu from '../Buono_Buono_Development_Pack/data/menu.json' with { type: 'json' }
-import products from '../Buono_Buono_Development_Pack/data/products.json' with { type: 'json' }
-import lv from '../Buono_Buono_Development_Pack/data/localization-lv.json' with { type: 'json' }
-import en from '../Buono_Buono_Development_Pack/data/localization-en.json' with { type: 'json' }
+import restaurant from '../content/restaurant.json' with { type: 'json' }
+import menu from '../content/menu.json' with { type: 'json' }
+import products from '../content/products.json' with { type: 'json' }
+import lv from '../content/localization-lv.json' with { type: 'json' }
+import en from '../content/localization-en.json' with { type: 'json' }
 
 export const snapshot = { restaurant, menu, products, lv, en }
 

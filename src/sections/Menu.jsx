@@ -55,7 +55,6 @@ function IngredientIndex({ item, select, current }) {
           )
         })}
       </div>
-      <small>{t.ui.concept}</small>
     </div>
   )
 }
@@ -127,7 +126,7 @@ export function Menu({ featured }) {
           </div>
         </div>
         <p className="menu-note">
-          {t.menu.notice} {t.menu.allergens} {t.ui.illustrations}
+          {t.menu.notice} {t.menu.allergens}
         </p>
         <div className="folio" data-sidebar={sidebar}>
           <div className="tools">

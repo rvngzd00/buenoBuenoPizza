@@ -10,7 +10,7 @@ export function DishPhoto({ item }) {
   useLayoutEffect(() => {
     if (open) dialog.current.showModal()
   }, [open])
-  const label = item.name + ' · ' + t.ui.concept
+  const label = item.name
   return (
     <>
       <button
@@ -52,7 +52,6 @@ export function DishPhoto({ item }) {
               <span>{price(item, locale, t.ui.confirm)}</span>
             </h3>
             <p className="ingredients">{item.ingredients[locale].join(', ')}</p>
-            <p className="notice">{t.ui.conceptNote}</p>
           </article>
         )}
       </dialog>

@@ -63,7 +63,6 @@ export function SignatureStage({ exchange, pasta = false }) {
     <figure
       className="scene"
       aria-label={label + ' · ' + t.ui.drag}
-      aria-describedby={pasta ? 'pasta-note' : 'disclosure'}
       {...drag}
     >
       {!pasta && <div className="plate" />}
@@ -83,7 +82,7 @@ export function SignatureStage({ exchange, pasta = false }) {
               loading={pasta ? 'lazy' : 'eager'}
               draggable={false}
               alt={
-                (pasta ? t.ui.pastaPhoto : t.ui.photo) + ' · ' + item.name + ' · ' + t.ui.concept
+                (pasta ? t.ui.pastaPhoto : t.ui.photo) + ' · ' + item.name
               }
               onError={onError}
             />

@@ -18,7 +18,6 @@
     "previous": "Iepriekšējā pica",
     "next": "Nākamā pica",
     "label": "Izcelta pica",
-    "imageNote": "Ilustratīvs koncepta attēls · nav oficiāls produkta foto",
     "priceNotice": "Cenas no ēdienkartes foto; precizējiet restorānā."
   },
   "menu": {
@@ -42,7 +41,6 @@
     "booking": "Zvanīt, lai jautātu par galdiņu"
   },
   "footer": {
-    "demo": "Neatkarīgs privāts koncepts · nav oficiālā mājaslapa",
     "social": "Instagram",
     "facebook": "Facebook"
   },

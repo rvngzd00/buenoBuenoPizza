@@ -18,9 +18,7 @@ export default defineConfig({
         '.env.*',
         '*.{crt,pem}',
         '**/.git/**',
-        '**/Buono_Buono_Development_Pack/{assets,commercial,research,design}/**',
         '**/restaurant.json',
-        '**/reports/**',
       ],
     },
   },
@@ -39,7 +37,6 @@ export default defineConfig({
             .replace('{{display}}', contact.phoneDisplay)
             .replace('{{address}}', contact.address)
             .replace('{{notice}}', lv.menu.notice)
-            .replace('{{demo}}', lv.footer.demo)
             .replace('{{first}}', products.assets[products.featuredOrder[0]].src)
         },
       },

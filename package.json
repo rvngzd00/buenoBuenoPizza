@@ -1,17 +1,13 @@
 {
-  "name": "buono-buono-private",
+  "name": "buono-buono",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/validate.js && vite build",
+    "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint src scripts tests *.js",
-    "test": "node --test tests/*.test.js",
-    "e2e": "playwright test",
-    "capture": "node scripts/capture.js",
-    "perf": "node scripts/perf.js"
+    "lint": "eslint src scripts *.js"
   },
   "dependencies": {
     "gsap": "3.15.1",

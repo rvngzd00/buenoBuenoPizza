@@ -44,9 +44,7 @@ export function Hero({ exchange }) {
             <p className="ingredients">{item.ingredients[locale].join(', ')}</p>
           </div>
         </div>
-        <p className="notice" id="disclosure">
-          {t.ui.conceptNote}
-        </p>
+
       </div>
     </section>
   )
